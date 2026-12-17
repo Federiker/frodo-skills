@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- The app's icon source: `mise run icons` (scripts/icons.ts) writes icon.ico and icon.png from it. -->
+  <rect width="1024" height="1024" rx="224" fill="#3d6b5a" />
+  <circle cx="512" cy="512" r="248" fill="none" stroke="#f4f1e8" stroke-width="72" />
+  <circle cx="512" cy="512" r="72" fill="#f4f1e8" />
+</svg>

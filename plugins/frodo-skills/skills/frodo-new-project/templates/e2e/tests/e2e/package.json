@@ -1,0 +1,15 @@
+{
+  "name": "%%scope%%/e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "typecheck": "tsc --build"
+  },
+  "devDependencies": {
+    "%%scope%%/tooling": "workspace:*",
+    "@playwright/test": "catalog:",
+    "@types/bun": "catalog:",
+    "typescript": "catalog:"
+  }
+}

@@ -1,0 +1,52 @@
+# The Python side, run only through uv (owner decision, %%date%%; see docs/development.md): a uv
+# workspace of the packages in python/, with no package of its own. `uv sync` installs them and the
+# tools below into .venv (Python itself too, at .python-version); `mise run py:*` runs the checks.
+# A dependency goes in its package's pyproject.toml, with `uv add --package <name> <dependency>`.
+
+[tool.uv]
+required-version = ">=%%v.uv%%"
+
+[tool.uv.workspace]
+members = ["python/*"]
+
+[dependency-groups]
+dev = [
+  "pytest>=%%v.pytest%%",
+  "pytest-cov>=%%v.pytestCov%%",
+  "ruff>=%%v.ruff%%",
+  "ty>=%%v.ty%%",
+]
+
+# Ruff formats and lints, with every rule on (like Clippy's pedantic): a rule is turned off here, for
+# a reason, or in place with `# noqa: <rule>` and the reason beside it.
+[tool.ruff]
+line-length = 120
+target-version = "py%%v.pythonTarget%%"
+
+[tool.ruff.lint]
+select = ["ALL"]
+# COM812 is the formatter's job and conflicts with it; CPY001 wants a copyright header in every
+# file, and the licence is stated once, in the manifests.
+ignore = ["COM812", "CPY001"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+# Tests assert, need no docstrings, and are not a package.
+"**/tests/**" = ["S101", "D", "INP001"]
+
+[tool.pytest.ini_options]
+testpaths = ["python"]
+addopts = ["--import-mode=importlib", "--strict-markers", "--strict-config"]
+
+# `mise run py:coverage` (and CI): %%coverage%%% or more, branches included, like the rest of the project.
+[tool.coverage.run]
+branch = true
+source = ["python"]
+omit = ["**/tests/**", "**/__main__.py"]
+
+[tool.coverage.report]
+fail_under = %%coverage%%
+show_missing = true
+skip_covered = true

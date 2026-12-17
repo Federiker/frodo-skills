@@ -1,0 +1,6 @@
+{
+  "rules": [
+    { "when": "hello", "reply": "Hello! I am the fake model; my answers are in mocks/llm.json." },
+    { "when": "weather", "reply": "Sunny, all week." }
+  ]
+}

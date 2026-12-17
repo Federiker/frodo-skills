@@ -1,0 +1,104 @@
+/*
+ * The window's frame never scrolls or overscrolls; only the screen under the title bar does (as in eisenhower and
+ * jerome). A page that scrolled as a whole bounced at its ends in WebView2, a drag past the window's edge carried it
+ * along, and the page behind showed white at its edges. The page is clipped instead, nothing bounces or chains past
+ * a pane's end, and the page behind is the background the frame shows.
+ */
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+html {
+  background: var(--background);
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 14px / 1.45 var(--font);
+  /* An app, not a page: what may be copied says so (.selectable, the fields). */
+  user-select: none;
+  cursor: default;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+#root {
+  height: 100%;
+}
+
+.selectable {
+  user-select: text;
+  cursor: text;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: clip;
+  overscroll-behavior: none;
+}
+
+/* The title bar: the window has no system one. Its empty room drags the window (data-tauri-drag-region). */
+.header {
+  display: flex;
+  flex-shrink: 0;
+  gap: 12px;
+  align-items: stretch;
+  height: 40px;
+  padding-inline-start: 16px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
+.header[data-frame="none"] {
+  padding-inline-end: 12px;
+}
+
+/* macOS draws its own buttons over the bar's start. */
+.header[data-frame="macOverlay"] {
+  padding-inline: 80px 12px;
+}
+
+.header-title {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  margin: 0;
+  color: var(--accent);
+  font: 600 15px / 1 var(--font);
+  white-space: nowrap;
+}
+
+.header-end {
+  display: flex;
+  flex: 1 0 auto;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.header-preview {
+  padding: 2px 8px;
+  color: var(--muted);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  font-size: 12px;
+}
+
+/* The screen under the title bar: the only part that scrolls, and it never bounces. */
+.main {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: none;
+  background: var(--background);
+}

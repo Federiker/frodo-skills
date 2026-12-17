@@ -1,0 +1,18 @@
+{
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "%%title%%",
+        "decorations": true,
+        "titleBarStyle": "Overlay",
+        "hiddenTitle": true,
+        "width": 1024,
+        "height": 720,
+        "minWidth": 640,
+        "minHeight": 480,
+        "backgroundColor": "#f6f5f1"
+      }
+    ]
+  }
+}

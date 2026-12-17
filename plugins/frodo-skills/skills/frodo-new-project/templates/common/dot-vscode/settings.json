@@ -1,0 +1,63 @@
+{
+  // Formatting: Biome for TypeScript, JavaScript, JSON and CSS (biome.json)
+@@if rust
+  // and rustfmt for Rust.
+@@end
+  "editor.formatOnSave": true,
+  "editor.rulers": [120],
+  "[typescript]": { "editor.defaultFormatter": "biomejs.biome" },
+  "[typescriptreact]": { "editor.defaultFormatter": "biomejs.biome" },
+  "[javascript]": { "editor.defaultFormatter": "biomejs.biome" },
+  "[json]": { "editor.defaultFormatter": "biomejs.biome" },
+  "[jsonc]": { "editor.defaultFormatter": "biomejs.biome" },
+  "[css]": { "editor.defaultFormatter": "biomejs.biome" },
+@@if rust
+  "[rust]": { "editor.defaultFormatter": "rust-lang.rust-analyzer" },
+@@end
+@@if python
+  "[python]": { "editor.defaultFormatter": "charliermarsh.ruff" },
+  // uv's environment (uv sync); ty checks the types, so Pylance's own checking stays off.
+  "python.defaultInterpreterPath": ".venv",
+  "python.languageServer": "None",
+@@end
+  "[markdown]": { "editor.formatOnSave": false, "editor.rulers": [80] },
+  "[toml]": { "editor.defaultFormatter": "tombi-toml.tombi" },
+
+  // TypeScript: the workspace's compiler, and imports without ".js".
+  "js/ts.tsdk.path": "node_modules/typescript/lib",
+  "js/ts.tsdk.promptToUseWorkspaceVersion": true,
+  "js/ts.preferences.importModuleSpecifierEnding": "minimal",
+  "js/ts.preferences.quoteStyle": "double",
+
+  // Biome also lints (biome.json): its fixes are offered as quick fixes, never applied on save.
+@@if rust
+
+  // Rust: Clippy on save; rust-analyzer builds in its own folder (target/rust-analyzer)
+  // so it never blocks or invalidates `cargo build` and `cargo test`.
+  "rust-analyzer.check.command": "clippy",
+  "rust-analyzer.cargo.targetDir": true,
+@@end
+
+  // Keep build outputs, caches and scratch data out of search and the file watcher.
+  "search.exclude": {
+    "**/target": true,
+    "**/dist": true,
+    "**/node_modules": true,
+    "**/coverage": true,
+    "tmp": true,
+@@if python
+    "**/.venv": true,
+    "uv.lock": true,
+@@end
+    "bun.lock": true,
+    "Cargo.lock": true
+  },
+  "files.watcherExclude": {
+    "**/target/**": true,
+    "**/node_modules/**": true,
+    "**/dist/**": true,
+    "tmp/**": true
+  },
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true
+}

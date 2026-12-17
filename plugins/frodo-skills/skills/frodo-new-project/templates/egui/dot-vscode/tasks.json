@@ -1,0 +1,20 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      // The app with full debug info (the `debugging` profile, in target/debugging), for launch.json.
+      "label": "app:build-debugging",
+      "type": "shell",
+      "command": "cargo build --profile debugging -p %%snake%%_app",
+      "problemMatcher": ["$rustc"],
+      "group": "build"
+    },
+    {
+      "label": "app:dev",
+      "type": "shell",
+      "command": "mise run app:dev",
+      "problemMatcher": ["$rustc"],
+      "isBackground": false
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+/* The window's own buttons, drawn as Windows 11 draws its own. */
+.window-controls {
+  display: flex;
+  flex-shrink: 0;
+  align-self: stretch;
+}
+
+.window-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  cursor: default;
+}
+
+.window-control svg {
+  display: block;
+}
+
+.window-control:hover {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.window-control:active {
+  background: color-mix(in srgb, var(--ink) 13%, transparent);
+}
+
+.window-control[data-control="close"]:hover {
+  color: #ffffff;
+  background: #c42b1c;
+}
+
+.window-control[data-control="close"]:active {
+  color: #ffffff;
+  background: rgb(196 43 28 / 90%);
+}
+
+@media (forced-colors: active) {
+  .window-control:hover,
+  .window-control[data-control="close"]:hover {
+    color: HighlightText;
+    background: Highlight;
+  }
+}

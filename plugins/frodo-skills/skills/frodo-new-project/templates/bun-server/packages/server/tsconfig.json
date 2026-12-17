@@ -1,0 +1,14 @@
+{
+  "extends": "%%scope%%/tooling/tsconfig/base.json",
+  "compilerOptions": {
+    "composite": true,
+    "rootDir": ".",
+    "types": ["bun"]
+  },
+  "include": ["src/**/*.ts", "tests/**/*.ts"],
+@@if otel
+  "references": [{ "path": "../core" }, { "path": "../telemetry" }]
+@@else
+  "references": [{ "path": "../core" }]
+@@end
+}

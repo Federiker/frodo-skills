@@ -1,0 +1,716 @@
+{
+  "uuid": "4adf09c1-cdaf-4216-ab55-57953960899a",
+  "lastMigration": 33,
+  "name": "%%title%% fake Dodo Payments API",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 3200,
+  "hostname": "127.0.0.1",
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "10b6d5aa-e4e9-4ae8-a63b-6a56578fccee",
+      "type": "http",
+      "documentation": "Whether the fake is up (not a Dodo Payments route).",
+      "method": "get",
+      "endpoint": "health",
+      "responses": [
+        {
+          "uuid": "eb815f66-cf87-4614-ad72-015411b17965",
+          "body": "{\n  \"ok\": true\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "e66d5fe1-62b7-4b88-94e4-36efd578be92",
+      "type": "http",
+      "documentation": "Create a checkout session (POST /checkouts): product_cart, customer, return_url, metadata.",
+      "method": "post",
+      "endpoint": "checkouts",
+      "responses": [
+        {
+          "uuid": "a86966bc-cf2d-48e0-8917-0d0b4fca44e7",
+          "body": "{\n  \"code\": \"UNAUTHORIZED\",\n  \"message\": \"Missing or invalid API key.\"\n}",
+          "latency": 0,
+          "statusCode": 401,
+          "label": "No test-mode key (Authorization: Bearer dodo_test_…)",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "Authorization",
+              "value": "^Bearer dodo_test_",
+              "invert": true,
+              "operator": "regex"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "e6a077b4-da12-4c98-af02-ed3d481f21b1",
+          "body": "{{setVar 'session' (concat 'cks_' (faker 'string.alphanumeric' 16))}}{\n  \"session_id\": \"{{getVar 'session'}}\",\n  \"checkout_url\": \"http://127.0.0.1:3200/checkout/{{getVar 'session'}}\",\n  \"client_secret\": null,\n  \"payment_id\": null,\n  \"publishable_key\": null\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "143c75db-a8ce-4053-b228-a73d18ac95da",
+      "type": "http",
+      "documentation": "A checkout session's state (GET /checkouts/{id}); cks_missing answers 404.",
+      "method": "get",
+      "endpoint": "checkouts/:id",
+      "responses": [
+        {
+          "uuid": "fb6621f9-f806-4039-9b8f-eab913b96280",
+          "body": "{\n  \"code\": \"UNAUTHORIZED\",\n  \"message\": \"Missing or invalid API key.\"\n}",
+          "latency": 0,
+          "statusCode": 401,
+          "label": "No test-mode key (Authorization: Bearer dodo_test_…)",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "Authorization",
+              "value": "^Bearer dodo_test_",
+              "invert": true,
+              "operator": "regex"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "5b63f4ab-c56c-4b3b-aa4c-538658582730",
+          "body": "{\n  \"code\": \"NOT_FOUND\",\n  \"message\": \"Checkout session not found.\"\n}",
+          "latency": 0,
+          "statusCode": 404,
+          "label": "No such checkout session (id = cks_missing)",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "id",
+              "value": "cks_missing",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "567ca0c7-fb75-441c-8742-ece990fdbb03",
+          "body": "{\n  \"id\": \"{{urlParam 'id'}}\",\n  \"created_at\": \"2026-12-01T10:00:00Z\",\n  \"customer_email\": \"wren@example.org\",\n  \"customer_name\": \"Wren\",\n  \"payment_id\": \"pay_fake_first_month\",\n  \"payment_status\": \"succeeded\"\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "1da08c8f-3fed-4f40-8bef-62dea0b10047",
+      "type": "http",
+      "documentation": "Create a customer (POST /customers): name and email.",
+      "method": "post",
+      "endpoint": "customers",
+      "responses": [
+        {
+          "uuid": "04d4d95a-8628-4f22-8844-ad493fe0a999",
+          "body": "{\n  \"code\": \"UNAUTHORIZED\",\n  \"message\": \"Missing or invalid API key.\"\n}",
+          "latency": 0,
+          "statusCode": 401,
+          "label": "No test-mode key (Authorization: Bearer dodo_test_…)",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "Authorization",
+              "value": "^Bearer dodo_test_",
+              "invert": true,
+              "operator": "regex"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "1fd6b413-eb4b-4b14-9e6f-abc8c425e494",
+          "body": "{\n  \"customer_id\": \"cus_{{faker 'string.alphanumeric' 16}}\",\n  \"business_id\": \"bus_fake\",\n  \"name\": \"{{body 'name'}}\",\n  \"email\": \"{{body 'email'}}\",\n  \"created_at\": \"2026-12-01T10:00:00Z\",\n  \"metadata\": {}\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "55b4fb0d-427b-48d6-af01-6fec5838cd09",
+      "type": "http",
+      "documentation": "A link to the customer portal, where people manage or cancel their subscription.",
+      "method": "post",
+      "endpoint": "customers/:customer_id/customer-portal/session",
+      "responses": [
+        {
+          "uuid": "105e3f82-8284-4684-83da-575d5ff5445a",
+          "body": "{\n  \"code\": \"UNAUTHORIZED\",\n  \"message\": \"Missing or invalid API key.\"\n}",
+          "latency": 0,
+          "statusCode": 401,
+          "label": "No test-mode key (Authorization: Bearer dodo_test_…)",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "Authorization",
+              "value": "^Bearer dodo_test_",
+              "invert": true,
+              "operator": "regex"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "68dc173e-804c-40ef-b1e0-54197d74e9fe",
+          "body": "{\n  \"code\": \"NOT_FOUND\",\n  \"message\": \"Customer not found.\"\n}",
+          "latency": 0,
+          "statusCode": 404,
+          "label": "No such customer (customer_id = cus_missing)",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "customer_id",
+              "value": "cus_missing",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "a00a7148-fdbf-4014-a8bd-ccab91f48acc",
+          "body": "{ \"link\": \"http://127.0.0.1:3200/portal/{{urlParam 'customer_id'}}\" }",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "e58cbfd9-5b46-43b9-ba92-cec12b3f00ad",
+      "type": "http",
+      "documentation": "List subscriptions (GET /subscriptions; page_size, page_number, customer_id, status…): one active one.",
+      "method": "get",
+      "endpoint": "subscriptions",
+      "responses": [
+        {
+          "uuid": "b17caea3-681d-4afc-bb25-07824331f0f9",
+          "body": "{\n  \"code\": \"UNAUTHORIZED\",\n  \"message\": \"Missing or invalid API key.\"\n}",
+          "latency": 0,
+          "statusCode": 401,
+          "label": "No test-mode key (Authorization: Bearer dodo_test_…)",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "Authorization",
+              "value": "^Bearer dodo_test_",
+              "invert": true,
+              "operator": "regex"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "5c8f21cc-1b05-42d5-9cd2-fc0cef531eca",
+          "body": "{ \"items\": [{\n  \"subscription_id\": \"sub_fake_premium\",\n  \"status\": \"active\",\n  \"product_id\": \"pdt_fake_premium_monthly\",\n  \"quantity\": 1,\n  \"recurring_pre_tax_amount\": 500,\n  \"tax_inclusive\": true,\n  \"currency\": \"EUR\",\n  \"created_at\": \"2026-12-01T10:00:00Z\",\n  \"previous_billing_date\": \"2026-12-01T10:00:00Z\",\n  \"next_billing_date\": \"2027-01-01T10:00:00Z\",\n  \"trial_period_days\": 0,\n  \"subscription_period_interval\": \"Year\",\n  \"subscription_period_count\": 10,\n  \"payment_frequency_interval\": \"Month\",\n  \"payment_frequency_count\": 1,\n  \"cancel_at_next_billing_date\": false,\n  \"customer\": {\"customer_id\":\"cus_fake_wren\",\"name\":\"Wren\",\"email\":\"wren@example.org\"},\n  \"metadata\": {},\n  \"billing\": { \"country\": \"IE\", \"state\": \"Galway\", \"city\": \"Galway\", \"street\": \"1 Shop Street\", \"zipcode\": \"H91 0000\" },\n  \"on_demand\": false,\n  \"addons\": [],\n  \"meters\": [],\n  \"has_payment_method\": true,\n  \"credit_entitlement_cart\": [],\n  \"meter_credit_entitlement_cart\": [],\n  \"brand_id\": \"bnd_fake\",\n  \"billing_mode\": \"normal\"\n}] }",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "5e18561b-b521-46e5-b988-a7b060397992",
+      "type": "http",
+      "documentation": "One subscription (GET /subscriptions/{subscription_id}); sub_missing answers 404.",
+      "method": "get",
+      "endpoint": "subscriptions/:subscription_id",
+      "responses": [
+        {
+          "uuid": "76d6cd9c-18a2-4bd2-8cea-53c988290c9f",
+          "body": "{\n  \"code\": \"UNAUTHORIZED\",\n  \"message\": \"Missing or invalid API key.\"\n}",
+          "latency": 0,
+          "statusCode": 401,
+          "label": "No test-mode key (Authorization: Bearer dodo_test_…)",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "Authorization",
+              "value": "^Bearer dodo_test_",
+              "invert": true,
+              "operator": "regex"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "bb5032fe-2475-426e-b634-dbb7c65b0237",
+          "body": "{\n  \"code\": \"NOT_FOUND\",\n  \"message\": \"Subscription not found.\"\n}",
+          "latency": 0,
+          "statusCode": 404,
+          "label": "No such subscription (subscription_id = sub_missing)",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "subscription_id",
+              "value": "sub_missing",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "d353f9ea-f740-4596-8746-d8d2b61a8064",
+          "body": "{\n  \"subscription_id\": \"{{urlParam 'subscription_id'}}\",\n  \"status\": \"active\",\n  \"product_id\": \"pdt_fake_premium_monthly\",\n  \"quantity\": 1,\n  \"recurring_pre_tax_amount\": 500,\n  \"tax_inclusive\": true,\n  \"currency\": \"EUR\",\n  \"created_at\": \"2026-12-01T10:00:00Z\",\n  \"previous_billing_date\": \"2026-12-01T10:00:00Z\",\n  \"next_billing_date\": \"2027-01-01T10:00:00Z\",\n  \"trial_period_days\": 0,\n  \"subscription_period_interval\": \"Year\",\n  \"subscription_period_count\": 10,\n  \"payment_frequency_interval\": \"Month\",\n  \"payment_frequency_count\": 1,\n  \"cancel_at_next_billing_date\": false,\n  \"customer\": {\"customer_id\":\"cus_fake_wren\",\"name\":\"Wren\",\"email\":\"wren@example.org\"},\n  \"metadata\": {},\n  \"billing\": { \"country\": \"IE\", \"state\": \"Galway\", \"city\": \"Galway\", \"street\": \"1 Shop Street\", \"zipcode\": \"H91 0000\" },\n  \"on_demand\": false,\n  \"addons\": [],\n  \"meters\": [],\n  \"has_payment_method\": true,\n  \"credit_entitlement_cart\": [],\n  \"meter_credit_entitlement_cart\": [],\n  \"brand_id\": \"bnd_fake\",\n  \"billing_mode\": \"normal\"\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "0b8ba384-ca81-4d7c-9783-841ce6b24679",
+      "type": "http",
+      "documentation": "Change a subscription (PATCH /subscriptions/{subscription_id}): cancel_at_next_billing_date, or status cancelled, paused or active.",
+      "method": "patch",
+      "endpoint": "subscriptions/:subscription_id",
+      "responses": [
+        {
+          "uuid": "aabf5410-b792-49db-8f80-e39fc3dc9884",
+          "body": "{\n  \"code\": \"UNAUTHORIZED\",\n  \"message\": \"Missing or invalid API key.\"\n}",
+          "latency": 0,
+          "statusCode": 401,
+          "label": "No test-mode key (Authorization: Bearer dodo_test_…)",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "Authorization",
+              "value": "^Bearer dodo_test_",
+              "invert": true,
+              "operator": "regex"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "844cc588-fe93-41ab-800b-944e6cc21422",
+          "body": "{\n  \"code\": \"NOT_FOUND\",\n  \"message\": \"Subscription not found.\"\n}",
+          "latency": 0,
+          "statusCode": 404,
+          "label": "No such subscription (subscription_id = sub_missing)",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "subscription_id",
+              "value": "sub_missing",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "1ea52a59-07fe-4ac8-8c19-cd2c48fdefd3",
+          "body": "{\n  \"subscription_id\": \"{{urlParam 'subscription_id'}}\",\n  \"status\": \"{{body 'status' 'active'}}\",\n  \"product_id\": \"pdt_fake_premium_monthly\",\n  \"quantity\": 1,\n  \"recurring_pre_tax_amount\": 500,\n  \"tax_inclusive\": true,\n  \"currency\": \"EUR\",\n  \"created_at\": \"2026-12-01T10:00:00Z\",\n  \"previous_billing_date\": \"2026-12-01T10:00:00Z\",\n  \"next_billing_date\": \"2027-01-01T10:00:00Z\",\n  \"trial_period_days\": 0,\n  \"subscription_period_interval\": \"Year\",\n  \"subscription_period_count\": 10,\n  \"payment_frequency_interval\": \"Month\",\n  \"payment_frequency_count\": 1,\n  \"cancel_at_next_billing_date\": {{body 'cancel_at_next_billing_date' false}},\n  \"customer\": {\"customer_id\":\"cus_fake_wren\",\"name\":\"Wren\",\"email\":\"wren@example.org\"},\n  \"metadata\": {},\n  \"billing\": { \"country\": \"IE\", \"state\": \"Galway\", \"city\": \"Galway\", \"street\": \"1 Shop Street\", \"zipcode\": \"H91 0000\" },\n  \"on_demand\": false,\n  \"addons\": [],\n  \"meters\": [],\n  \"has_payment_method\": true,\n  \"credit_entitlement_cart\": [],\n  \"meter_credit_entitlement_cart\": [],\n  \"brand_id\": \"bnd_fake\",\n  \"billing_mode\": \"normal\"\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "989ee4c1-a8ae-4d93-b861-c8da82dab7cb",
+      "type": "http",
+      "documentation": "The fake's checkout page, where checkout_url leads (Dodo's hosted checkout in real life).",
+      "method": "get",
+      "endpoint": "checkout/:session",
+      "responses": [
+        {
+          "uuid": "af152c79-087b-469c-a3ce-97337b5c256f",
+          "body": "<!doctype html><title>Fake Dodo checkout</title><h1>Fake checkout {{urlParam 'session'}}</h1><p>Dodo Payments takes the payment here, then sends subscription.active to the webhook and returns to return_url. Nothing is charged by this fake.</p>",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "text/html; charset=utf-8"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "626ba501-e1c9-4245-841d-f259dd364eaa",
+      "type": "http",
+      "documentation": "The fake's customer portal page, where the portal link leads.",
+      "method": "get",
+      "endpoint": "portal/:customer_id",
+      "responses": [
+        {
+          "uuid": "b7a3ad8f-39ea-4852-aa18-cb3c0313112b",
+          "body": "<!doctype html><title>Fake Dodo customer portal</title><h1>Fake customer portal for {{urlParam 'customer_id'}}</h1><p>People manage or cancel their subscription here.</p>",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "text/html; charset=utf-8"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "10b6d5aa-e4e9-4ae8-a63b-6a56578fccee"
+    },
+    {
+      "type": "route",
+      "uuid": "e66d5fe1-62b7-4b88-94e4-36efd578be92"
+    },
+    {
+      "type": "route",
+      "uuid": "143c75db-a8ce-4053-b228-a73d18ac95da"
+    },
+    {
+      "type": "route",
+      "uuid": "1da08c8f-3fed-4f40-8bef-62dea0b10047"
+    },
+    {
+      "type": "route",
+      "uuid": "55b4fb0d-427b-48d6-af01-6fec5838cd09"
+    },
+    {
+      "type": "route",
+      "uuid": "e58cbfd9-5b46-43b9-ba92-cec12b3f00ad"
+    },
+    {
+      "type": "route",
+      "uuid": "5e18561b-b521-46e5-b988-a7b060397992"
+    },
+    {
+      "type": "route",
+      "uuid": "0b8ba384-ca81-4d7c-9783-841ce6b24679"
+    },
+    {
+      "type": "route",
+      "uuid": "989ee4c1-a8ae-4d93-b861-c8da82dab7cb"
+    },
+    {
+      "type": "route",
+      "uuid": "626ba501-e1c9-4245-841d-f259dd364eaa"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [
+    {
+      "key": "Content-Type",
+      "value": "application/json"
+    },
+    {
+      "key": "Access-Control-Allow-Origin",
+      "value": "*"
+    },
+    {
+      "key": "Access-Control-Allow-Methods",
+      "value": "GET,POST,PUT,PATCH,DELETE,HEAD,OPTIONS"
+    },
+    {
+      "key": "Access-Control-Allow-Headers",
+      "value": "Content-Type, Origin, Accept, Authorization, Content-Length, X-Requested-With"
+    }
+  ],
+  "proxyReqHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "proxyResHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "data": [],
+  "callbacks": []
+}

@@ -1,0 +1,11 @@
+{
+  "name": "frodo-skills",
+  "owner": { "name": "Federiker" },
+  "plugins": [
+    {
+      "name": "frodo-skills",
+      "source": "./plugins/frodo-skills",
+      "description": "Skills for Claude Code: scaffolding new Bun, Rust, Tauri and egui projects."
+    }
+  ]
+}

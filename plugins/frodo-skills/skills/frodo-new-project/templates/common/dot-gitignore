@@ -1,0 +1,85 @@
+# Bun
+node_modules/
+bun.lockb
+
+# TypeScript incremental build information (kept in node_modules/.cache/tsc)
+*.tsbuildinfo
+@@if rust
+
+# Rust
+target/
+@@end
+
+# Build outputs
+dist/
+@@if tauri
+packages/app/src-tauri/gen/
+@@end
+@@if site
+packages/site/.astro/
+@@end
+@@if e2e
+playwright-report/
+test-results/
+@@end
+@@if cli bun
+
+# Compiled programs (`bun build --compile`)
+packages/cli/bin/
+@@end
+
+# Local editor / OS files
+.DS_Store
+Thumbs.db
+# Shared VS Code settings are tracked; anything else there stays personal.
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+.idea/
+
+# Local settings (`.env.example`)
+/.env
+
+# Local downloads, research probes and disposable scripts
+/tmp/
+
+# Test coverage reports (`mise run coverage`)
+/coverage/
+packages/*/coverage/
+@@if pm2
+
+# pm2's logs, when a service writes its own
+/logs/
+@@end
+@@if postgres
+
+# The embedded Postgres's data (`bun run dev:start`)
+/data/pgdata/
+@@end
+@@if sqlite
+
+# The local SQLite database (DATABASE_URL)
+/data/*.db
+/data/*.db-*
+@@end
+@@if fakecloud
+
+# fakecloud's state (`bun run dev:start`)
+/data/fakecloud/
+@@end
+@@if python
+
+# Python (uv): the environment, caches and coverage data
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+@@end
+
+# Claude Code agents' worktrees (each a full checkout)
+/.claude/worktrees/
+/.claude/settings.local.json

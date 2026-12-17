@@ -1,0 +1,10 @@
+[project]
+name = "%%name%%-core"
+version = "0.1.0"
+description = "The Python side's shared code."
+requires-python = ">=%%v.pythonMinor%%"
+dependencies = []
+
+[build-system]
+requires = ["uv_build%%v.uvBuild%%"]
+build-backend = "uv_build"

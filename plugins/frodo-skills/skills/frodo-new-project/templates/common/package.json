@@ -1,0 +1,154 @@
+{
+  "name": "%%name%%",
+  "private": true,
+  "type": "module",
+@@if !rust
+  "version": "0.1.0",
+@@end
+  "packageManager": "bun@%%v.bun%%",
+@@if pm2|mcp
+  "scripts": {
+@@if pm2
+    "dev:start": "bun scripts/pm2.ts start ecosystem.config.cjs",
+    "dev:stop": "bun scripts/pm2.ts delete ecosystem.config.cjs",
+    "dev:restart": "bun scripts/pm2.ts restart ecosystem.config.cjs",
+    "dev:status": "bun scripts/pm2.ts list",
+    "dev:logs": "bun scripts/pm2.ts logs --lines 100",
+@@end
+@@if mockoon
+    "mock:api": "mockoon-cli start --data mocks/api.json",
+@@end
+@@if dodo
+    "mock:dodo": "mockoon-cli start --data mocks/dodo-payments.json",
+@@end
+@@if bun mcp
+    "mcp:inspect": "mcp-inspector bun packages/mcp/src/main.ts",
+@@end
+@@if rustmcp
+    "mcp:inspect": "mcp-inspector cargo run --quiet --package %%snake%%_mcp",
+@@end
+  },
+@@end
+  "workspaces": {
+    "packages": [
+@@if e2e
+      "tests/e2e",
+@@end
+      "packages/*",
+    ],
+    "catalog": {
+@@if ts
+      "@vitest/coverage-v8": "%%v.vitestCoverage%%",
+      "vitest": "%%v.vitest%%",
+@@end
+@@if bun|tauri|site
+      "fast-check": "%%v.fastCheck%%",
+      "mitata": "%%v.mitata%%",
+@@end
+@@if react
+      "@testing-library/jest-dom": "%%v.testingLibraryJestDom%%",
+      "@testing-library/react": "%%v.testingLibraryReact%%",
+      "@testing-library/user-event": "%%v.testingLibraryUserEvent%%",
+      "@types/react": "%%v.typesReact%%",
+      "@types/react-dom": "%%v.typesReactDom%%",
+      "happy-dom": "%%v.happyDom%%",
+      "react": "%%v.react%%",
+      "react-dom": "%%v.react%%",
+@@end
+@@if web|tauri
+      "@vitejs/plugin-react": "%%v.vitePluginReact%%",
+      "vite": "%%v.vite%%",
+@@end
+@@if site
+      "@astrojs/check": "%%v.astroCheck%%",
+      "@astrojs/react": "%%v.astroReact%%",
+      "astro": "%%v.astro%%",
+@@end
+@@if tauri
+      "@tauri-apps/api": "%%v.tauriApi%%",
+      "@tauri-apps/cli": "%%v.tauriCli%%",
+      "zod": "%%v.zod%%",
+@@end
+@@if bun mcp
+      "@modelcontextprotocol/client": "%%v.mcpSdk%%",
+      "@modelcontextprotocol/server": "%%v.mcpSdk%%",
+      "zod": "%%v.zod%%",
+@@end
+@@if bun db
+      "drizzle-kit": "%%v.drizzleKit%%",
+      "drizzle-orm": "%%v.drizzleOrm%%",
+@@end
+@@if bun sqlite
+      "@libsql/client": "%%v.libsqlClient%%",
+@@end
+@@if bun postgres
+      "@electric-sql/pglite": "%%v.pglite%%",
+      "postgres": "%%v.postgresJs%%",
+@@end
+@@if bun otel
+      "@opentelemetry/api": "%%v.otelApi%%",
+      "@opentelemetry/context-async-hooks": "%%v.otelSdk%%",
+      "@opentelemetry/exporter-trace-otlp-http": "%%v.otelExporter%%",
+      "@opentelemetry/resources": "%%v.otelSdk%%",
+      "@opentelemetry/sdk-trace": "%%v.otelSdk%%",
+      "@opentelemetry/semantic-conventions": "%%v.otelSemconv%%",
+@@end
+@@if fakellm
+      "@anthropic-ai/sdk": "%%v.anthropicSdk%%",
+      "openai": "%%v.openaiSdk%%",
+@@end
+@@if e2e
+      "@playwright/test": "%%v.playwright%%",
+@@end
+@@if egui
+      "@resvg/resvg-js": "%%v.resvgJs%%",
+@@end
+      "@biomejs/biome": "%%v.biome%%",
+      "@types/bun": "%%v.typesBun%%",
+      "knip": "%%v.knip%%",
+      "typescript": "%%v.typescript%%",
+    },
+  },
+@@if postgres|maildev|oauth|mockoon|dodo
+  "dependencies": {
+@@if postgres
+    "embedded-postgres": "%%v.embeddedPostgres%%",
+@@end
+@@if maildev
+    "maildev": "%%v.maildev%%",
+@@end
+@@if oauth
+    "oauth2-mock-server": "%%v.oauth2MockServer%%",
+@@end
+@@if mockoon|dodo
+    "@mockoon/cli": "%%v.mockoonCli%%",
+@@end
+  },
+@@end
+@@if postgres
+  "trustedDependencies": [
+    "@embedded-postgres/darwin-arm64",
+    "@embedded-postgres/darwin-x64",
+    "@embedded-postgres/linux-arm64",
+    "@embedded-postgres/linux-x64",
+    "@embedded-postgres/windows-x64",
+  ],
+@@end
+  "devDependencies": {
+    "@biomejs/biome": "catalog:",
+    "%%scope%%/tooling": "workspace:*",
+@@if ts
+    "@vitest/coverage-v8": "catalog:",
+    "vitest": "catalog:",
+@@end
+@@if mcp
+    "@modelcontextprotocol/inspector": "%%v.mcpInspector%%",
+@@end
+@@if egui
+    "@resvg/resvg-js": "catalog:",
+@@end
+    "@types/bun": "catalog:",
+    "knip": "catalog:",
+    "typescript": "catalog:",
+  },
+}

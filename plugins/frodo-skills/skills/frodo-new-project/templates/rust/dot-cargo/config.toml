@@ -1,0 +1,23 @@
+# Faster local builds.
+
+# Windows: rust-lld ships with the Rust toolchain and links much faster than
+# Microsoft's link.exe.
+[target.x86_64-pc-windows-msvc]
+linker = "rust-lld.exe"
+
+# Linux x86-64 needs nothing here: since Rust 1.90 it links with the bundled
+# rust-lld by default. macOS needs nothing either: Xcode 15 and later link with
+# Apple's fast linker (ld-prime) by default.
+#
+# Linux arm64 still uses the system linker. With LLD installed (for example the
+# `lld` package), uncommenting this makes it link with LLD; it is not on by
+# default because it would fail on machines without LLD.
+# [target.aarch64-unknown-linux-gnu]
+# rustflags = ["-C", "link-arg=-fuse-ld=lld"]
+
+# The coverage run (`mise run rust:coverage`): each test program's processes merge their counts into a few files as
+# they end (LLVM's `%8m`), in place of a file each. nextest runs every test in a process of its own: with a file each,
+# a large suite wrote tens of gigabytes a run, slowed the tests several times over and starved the system. Programs
+# that are not instrumented, as in every other run, ignore it.
+[env]
+LLVM_PROFILE_FILE = { value = "target/llvm-cov-target/%%name%%-%8m.profraw", force = true, relative = true }

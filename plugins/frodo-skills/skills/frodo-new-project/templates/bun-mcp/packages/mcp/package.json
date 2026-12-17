@@ -1,0 +1,27 @@
+{
+  "name": "%%scope%%/mcp",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch src/main.ts --http",
+    "start": "bun src/main.ts",
+    "build": "bun build src/main.ts --target bun --outdir dist",
+    "typecheck": "tsc --build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "%%scope%%/core": "workspace:*",
+@@if otel
+    "%%scope%%/telemetry": "workspace:*",
+@@end
+    "@modelcontextprotocol/server": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "%%scope%%/tooling": "workspace:*",
+    "@modelcontextprotocol/client": "catalog:",
+    "@types/bun": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

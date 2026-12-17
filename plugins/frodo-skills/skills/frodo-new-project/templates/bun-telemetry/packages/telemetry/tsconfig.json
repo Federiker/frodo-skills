@@ -1,0 +1,7 @@
+{
+  "extends": "%%scope%%/tooling/tsconfig/library.json",
+  "compilerOptions": {
+    "rootDir": "."
+  },
+  "include": ["src/**/*.ts", "tests/**/*.ts"]
+}

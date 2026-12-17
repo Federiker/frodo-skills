@@ -1,0 +1,23 @@
+{
+  "name": "%%scope%%/cli",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "%%name%%": "./src/main.ts"
+  },
+  "scripts": {
+    "start": "bun src/main.ts",
+    "build": "bun build src/main.ts --compile --outfile bin/%%name%%",
+    "typecheck": "tsc --build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "%%scope%%/core": "workspace:*"
+  },
+  "devDependencies": {
+    "%%scope%%/tooling": "workspace:*",
+    "@types/bun": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

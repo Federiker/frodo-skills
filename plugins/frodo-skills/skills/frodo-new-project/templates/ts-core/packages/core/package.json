@@ -1,0 +1,22 @@
+{
+  "name": "%%scope%%/core",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc --build",
+    "typecheck": "tsc --build",
+    "test": "vitest run",
+    "bench": "bun bench/greeting.bench.ts"
+  },
+  "devDependencies": {
+    "%%scope%%/tooling": "workspace:*",
+    "@types/bun": "catalog:",
+    "fast-check": "catalog:",
+    "mitata": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

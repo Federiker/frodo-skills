@@ -1,0 +1,23 @@
+[package]
+name = "%%snake%%_core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+@@if private
+publish.workspace = true
+@@end
+
+[dependencies]
+
+[dev-dependencies]
+divan.workspace = true
+proptest.workspace = true
+
+# Benchmarks (`mise run bench`, not part of CI), with divan: one file per area in benches/.
+[[bench]]
+name = "greeting"
+harness = false
+
+[lints]
+workspace = true

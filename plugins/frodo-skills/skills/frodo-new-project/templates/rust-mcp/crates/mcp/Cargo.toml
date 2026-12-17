@@ -1,0 +1,35 @@
+[package]
+name = "%%snake%%_mcp"
+description = "The MCP server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+@@if private
+publish.workspace = true
+@@end
+
+[[bin]]
+name = "%%name%%-mcp"
+path = "src/main.rs"
+
+[dependencies]
+%%snake%%_core.workspace = true
+@@if otel
+%%snake%%_telemetry.workspace = true
+@@end
+rmcp.workspace = true
+schemars.workspace = true
+serde.workspace = true
+tokio.workspace = true
+@@if otel
+tracing.workspace = true
+@@end
+
+[dev-dependencies]
+# The tests talk to the server as an MCP client would.
+rmcp = { workspace = true, features = ["client"] }
+serde_json.workspace = true
+
+[lints]
+workspace = true

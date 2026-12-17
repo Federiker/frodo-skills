@@ -1,0 +1,9 @@
+{
+  "extends": "%%scope%%/tooling/tsconfig/react.json",
+  "compilerOptions": {
+    "composite": true,
+    "rootDir": "."
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "tests/**/*.ts", "tests/**/*.tsx", "vite.config.ts"],
+  "references": [{ "path": "../core" }]
+}

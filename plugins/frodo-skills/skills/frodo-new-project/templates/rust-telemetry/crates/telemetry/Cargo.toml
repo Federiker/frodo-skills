@@ -1,0 +1,23 @@
+[package]
+name = "%%snake%%_telemetry"
+description = "Logs and traces: tracing, exported with OpenTelemetry"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+@@if private
+publish.workspace = true
+@@end
+
+[dependencies]
+opentelemetry.workspace = true
+opentelemetry-otlp.workspace = true
+opentelemetry_sdk.workspace = true
+tracing-opentelemetry.workspace = true
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+tracing.workspace = true
+
+[lints]
+workspace = true

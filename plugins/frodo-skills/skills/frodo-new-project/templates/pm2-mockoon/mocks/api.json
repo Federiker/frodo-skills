@@ -1,0 +1,156 @@
+{
+  "uuid": "bf0bf57b-8f01-40b7-a6c1-f6251c8c8590",
+  "lastMigration": 33,
+  "name": "%%title%% fake API",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 3100,
+  "hostname": "127.0.0.1",
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "fde21e11-b525-4bb9-9160-40c324414775",
+      "type": "http",
+      "documentation": "Whether the fake API is up.",
+      "method": "get",
+      "endpoint": "health",
+      "responses": [
+        {
+          "uuid": "ae69d5a2-bb91-4ae4-a483-e79e8a6ec2d0",
+          "body": "{ \"ok\": true }",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "540b60c2-88eb-477a-b9eb-790a98b4800a",
+      "type": "http",
+      "documentation": "A sample route of the third-party API being faked: replace it with the real API's routes.",
+      "method": "get",
+      "endpoint": "v1/users/:id",
+      "responses": [
+        {
+          "uuid": "0f8d2bc3-09d7-4376-a7cc-84e23203bde6",
+          "body": "{\n  \"id\": \"{{urlParam 'id'}}\",\n  \"name\": \"Ada Lovelace\"\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "a69e93ed-2571-4104-8ca0-31aa802a189a",
+          "body": "{ \"error\": \"No such user.\" }",
+          "latency": 0,
+          "statusCode": 404,
+          "label": "No such user",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "id",
+              "value": "0",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "fde21e11-b525-4bb9-9160-40c324414775"
+    },
+    {
+      "type": "route",
+      "uuid": "540b60c2-88eb-477a-b9eb-790a98b4800a"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [
+    {
+      "key": "Content-Type",
+      "value": "application/json"
+    },
+    {
+      "key": "Access-Control-Allow-Origin",
+      "value": "*"
+    },
+    {
+      "key": "Access-Control-Allow-Methods",
+      "value": "GET,POST,PUT,PATCH,DELETE,HEAD,OPTIONS"
+    },
+    {
+      "key": "Access-Control-Allow-Headers",
+      "value": "Content-Type, Origin, Accept, Authorization, Content-Length, X-Requested-With"
+    }
+  ],
+  "proxyReqHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "proxyResHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "data": [],
+  "callbacks": []
+}

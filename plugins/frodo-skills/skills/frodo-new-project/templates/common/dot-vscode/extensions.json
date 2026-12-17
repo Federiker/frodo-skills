@@ -1,0 +1,33 @@
+{
+  "recommendations": [
+@@if rust
+    "rust-lang.rust-analyzer",
+    "vadimcn.vscode-lldb",
+@@end
+@@if tauri
+    "ms-vscode.cpptools",
+    "tauri-apps.tauri-vscode",
+@@end
+@@if egui
+    "ms-vscode.cpptools",
+@@end
+@@if ts
+    "vitest.explorer",
+@@end
+@@if site
+    "astro-build.astro-vscode",
+@@end
+@@if e2e
+    "ms-playwright.playwright",
+@@end
+@@if python
+    "ms-python.python",
+    "charliermarsh.ruff",
+    "astral-sh.ty",
+@@end
+    "biomejs.biome",
+    "oven.bun-vscode",
+    "tombi-toml.tombi"
+  ],
+  "unwantedRecommendations": ["esbenp.prettier-vscode", "tamasfe.even-better-toml"]
+}

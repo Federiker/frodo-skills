@@ -1,0 +1,42 @@
+{
+  "extends": "%%scope%%/tooling/tsconfig/base.json",
+  "files": [],
+  // Every TypeScript project, so `tsc --build` here (`mise run typecheck`) checks them all, each package
+  // after the ones it imports.
+  "references": [
+@@if bun|tauri|site
+    { "path": "./packages/core" },
+@@end
+@@if bun otel
+    { "path": "./packages/telemetry" },
+@@end
+@@if bun db
+    { "path": "./packages/db" },
+@@end
+@@if client
+    { "path": "./packages/client" },
+@@end
+@@if tauri
+    { "path": "./packages/app" },
+@@end
+@@if bun cli
+    { "path": "./packages/cli" },
+@@end
+@@if bun server
+    { "path": "./packages/server" },
+@@end
+@@if bun web
+    { "path": "./packages/web" },
+@@end
+@@if bun mcp
+    { "path": "./packages/mcp" },
+@@end
+@@if fakellm
+    { "path": "./packages/fake-llm" },
+@@end
+@@if e2e
+    { "path": "./tests/e2e" },
+@@end
+    { "path": "./scripts" },
+  ],
+}

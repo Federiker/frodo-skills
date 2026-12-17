@@ -1,0 +1,48 @@
+[package]
+name = "%%snake%%_app"
+description = "%%description%%"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+@@if private
+publish.workspace = true
+@@end
+
+# The program is `%%name%%.exe`; the library holds everything but `main`, so the tests reach it.
+[[bin]]
+name = "%%name%%"
+path = "src/main.rs"
+
+[dependencies]
+%%snake%%_core.workspace = true
+%%snake%%_instance.workspace = true
+eframe.workspace = true
+egui.workspace = true
+egui-phosphor.workspace = true
+jiff.workspace = true
+serde.workspace = true
+whoami.workspace = true
+
+[build-dependencies]
+embed-resource.workspace = true
+
+[dev-dependencies]
+egui_kittest.workspace = true
+image.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true
+
+# The Windows installer (`mise run release`, scripts/release.ts): NSIS only, installed for the current user, with
+# cargo-packager. Paths are relative to this folder.
+[package.metadata.packager]
+product-name = "%%title%%"
+identifier = "%%identifier%%"
+formats = ["nsis"]
+icons = ["assets/icon.ico"]
+
+[package.metadata.packager.nsis]
+installer-icon = "assets/icon.ico"
+installer-mode = "currentUser"

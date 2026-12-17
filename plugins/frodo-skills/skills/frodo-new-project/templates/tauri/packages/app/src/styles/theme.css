@@ -1,0 +1,65 @@
+/* Every shade, size and font the interface draws with. Light by default; dark when the system prefers it; the
+   system's own in its contrast themes. The accent is the green of app-icon.svg. */
+:root {
+  --background: #f6f5f1;
+  --panel: #ffffff;
+  --surface: #ffffff;
+  --ink: #1d2320;
+  --muted: #59625d;
+  --line: #d9dcd5;
+  --line-strong: #b5bcb3;
+  --accent: #3d6b5a;
+  --accent-strong: #2f5647;
+  --accent-ink: #ffffff;
+  --hover: #eef1ec;
+  --focus: #3d6b5a;
+  --problem: #b3261e;
+
+  --radius: 6px;
+  --font: Now, system-ui, sans-serif;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #161a18;
+    --panel: #1d2320;
+    --surface: #232a27;
+    --ink: #e4ebe7;
+    --muted: #9eaba4;
+    --line: #313b36;
+    --line-strong: #4b5a53;
+    --accent: #8fcfb4;
+    --accent-strong: #b0dfca;
+    --accent-ink: #11271e;
+    --hover: #27302c;
+    --focus: #8fcfb4;
+    --problem: #f2908a;
+
+    color-scheme: dark;
+  }
+}
+
+@media (forced-colors: active) {
+  :root {
+    --background: Canvas;
+    --panel: Canvas;
+    --surface: Field;
+    --ink: CanvasText;
+    --muted: GrayText;
+    --line: CanvasText;
+    --line-strong: CanvasText;
+    --accent: LinkText;
+    --accent-strong: LinkText;
+    --accent-ink: Canvas;
+    --hover: Canvas;
+    --focus: Highlight;
+    --problem: CanvasText;
+  }
+}
+
+:where(:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}

@@ -1,0 +1,52 @@
+# typos checks spelling in code and docs (owner decision, %%date%%; see docs/development.md).
+# Every allowed word below says why it is allowed.
+
+[default]
+locale = "%%typosLocale%%"
+
+[default.extend-words]
+# Names other software fixes in US spelling: Bun's `catalog`, rust-analyzer, CSS's `color`,
+# `center` and `behavior`, HTML's <dialog>, serde's Serialize, String.normalize, GitHub's
+# upload-artifact action, and HTTP's and OAuth's Authorization header, `/authorize` and
+# `authorization_endpoint`.
+catalog = "catalog"
+analyzer = "analyzer"
+color = "color"
+colors = "colors"
+center = "center"
+behavior = "behavior"
+dialog = "dialog"
+serialize = "serialize"
+normalize = "normalize"
+artifact = "artifact"
+authorization = "authorization"
+authorize = "authorize"
+@@if tauri
+# Tauri's window calls, kept in its spelling: minimize, maximize, toggleMaximize, isMaximized.
+minimize = "minimize"
+maximize = "maximize"
+maximized = "maximized"
+@@end
+@@if egui
+# egui's window commands and state, kept in its spelling: ViewportCommand::Minimized and Maximized,
+# ViewportInfo::maximized, ViewportBuilder::centered and vertical_centered, WidgetInfo::labeled; and
+# serde's Deserialize.
+minimized = "minimized"
+maximized = "maximized"
+deserialize = "deserialize"
+centered = "centered"
+labeled = "labeled"
+# serde's `skip_serializing_if` (crates/instance's message).
+serializing = "serializing"
+@@end
+@@if pm2
+# PowerShell's -PassThru (scripts/pm2.ts).
+thru = "thru"
+@@if dodo
+# HTTP 401's name as APIs spell it in their error codes (mocks/dodo-payments.json).
+unauthorized = "unauthorized"
+@@end
+@@end
+
+[files]
+extend-exclude = ["*.lock"]

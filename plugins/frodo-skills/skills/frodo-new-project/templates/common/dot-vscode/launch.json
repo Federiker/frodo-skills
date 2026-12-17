@@ -1,0 +1,93 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+@@if tauri
+    {
+      // The app's Rust side, built with the `debugging` profile (full debug info, in target/debugging)
+      // so debugging does not invalidate the lighter everyday dev build. The interface comes from the
+      // Vite server, started by the `ui:dev` task.
+      "name": "App (Windows, Visual Studio debugger)",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/target/debugging/%%snake%%_app.exe",
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "app:prepare-debugging",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "App (CodeLLDB, macOS and Linux)",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["build", "--profile=debugging", "--package=%%snake%%_app"],
+        "filter": { "name": "%%snake%%_app", "kind": "bin" }
+      },
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "ui:dev"
+    },
+@@end
+@@if egui
+    {
+      // The app built with the `debugging` profile (full debug info, in target/debugging), so debugging does not
+      // invalidate the lighter everyday dev build.
+      "name": "App (Windows, Visual Studio debugger)",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/target/debugging/%%name%%.exe",
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "app:build-debugging",
+      "console": "integratedTerminal"
+    },
+@@end
+@@if rust
+    {
+      "name": "Rust tests: one crate (CodeLLDB)",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--no-run", "--profile=debugging", "--package=${input:crate}"]
+      },
+      "args": ["${input:testFilter}"],
+      "cwd": "${workspaceFolder}"
+    },
+@@end
+@@if ts
+    {
+      "name": "Vitest: current file",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "program": "${workspaceFolder}/node_modules/vitest/vitest.mjs",
+      "args": ["run", "--no-file-parallelism", "--test-timeout=0", "${relativeFile}"],
+      "autoAttachChildProcesses": true,
+      "skipFiles": ["<node_internals>/**", "**/node_modules/**"],
+      "console": "integratedTerminal"
+    },
+@@end
+    {
+      "name": "Bun: current script",
+      "type": "bun",
+      "request": "launch",
+      "program": "${file}",
+      "cwd": "${workspaceFolder}"
+    }
+@@if rust
+  ],
+  "inputs": [
+    {
+      "id": "crate",
+      "type": "promptString",
+      "description": "Crate whose tests to debug",
+      "default": "%%snake%%_core"
+    },
+    {
+      "id": "testFilter",
+      "type": "promptString",
+      "description": "Test name filter (empty runs them all)",
+      "default": ""
+    }
+  ]
+@@else
+  ]
+@@end
+}

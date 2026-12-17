@@ -1,0 +1,145 @@
+name: Checks
+
+# Pushes to main and every pull request run the checks on Linux; a manual run chooses the
+# platforms. Security advisories run weekly in advisories.yml, so a new advisory never fails an
+# unrelated push.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Platforms to check
+        type: choice
+        required: true
+        default: all
+        options:
+          - all
+          - windows
+          - macos
+          - linux
+
+permissions:
+  contents: read
+
+# A newer push to the same branch or pull request cancels its older run; manual runs are kept.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
+
+jobs:
+  checks:
+    name: Checks (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: >-
+          ${{ fromJSON(
+            github.event_name != 'workflow_dispatch' && '["ubuntu-latest"]' ||
+            inputs.platform == 'windows' && '["windows-latest"]' ||
+            inputs.platform == 'macos' && '["macos-latest"]' ||
+            inputs.platform == 'linux' && '["ubuntu-latest"]' ||
+            '["windows-latest", "macos-latest", "ubuntu-latest"]'
+          ) }}
+    steps:
+      - uses: actions/checkout@v4
+@@if lfs
+        with:
+          lfs: true
+@@end
+      # Bun and the tools pinned in mise.toml; `mise run ci` runs these steps locally.
+      - uses: jdx/mise-action@v5
+@@if rust
+      # The Rust toolchain pinned in rust-toolchain.toml.
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+@@end
+      - uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: |
+            bun-${{ runner.os }}-
+@@if tauri
+      - name: Install Linux dependencies
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes \
+            libayatana-appindicator3-dev \
+            librsvg2-dev \
+            libwebkit2gtk-4.1-dev \
+            build-essential \
+            curl \
+            file \
+            libssl-dev \
+            libxdo-dev
+@@end
+@@if egui
+      # egui's window on Linux (winit: X11 and Wayland).
+      - name: Install Linux dependencies
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes libxkbcommon-dev libwayland-dev libx11-dev libxcursor-dev libxrandr-dev libxi-dev
+@@end
+      - run: bun install --frozen-lockfile
+@@if python
+      - run: uv sync --frozen
+@@end
+      # The local settings the tests read (.env.example has no secrets).
+      - run: cp .env.example .env
+      # Quick checks first.
+      - run: mise run check
+@@if rust
+      - run: mise run rust:fmt
+@@end
+@@if python
+      - run: mise run py:lint
+      - run: mise run py:format
+@@end
+      - run: mise run spell
+      - run: mise run links
+      - run: mise run knip
+      - run: mise run typecheck
+@@if python
+      - run: mise run py:typecheck
+@@end
+@@if rust
+      - run: mise run rust:machete
+      - run: mise run rust:deny
+      # Then the builds and the tests.
+      - run: mise run rust:clippy
+@@end
+@@if ts
+      # The tests, with coverage at %%coverage%%% or more.
+      - run: mise run coverage
+@@end
+@@if rust
+      # nextest does not run doctests (run `cargo test --workspace --doc` too if some are added).
+      - run: mise run rust:coverage -- --profile ci
+@@end
+@@if python
+      - run: mise run py:coverage
+@@end
+@@if e2e
+      - name: Install Playwright browser and Linux dependencies
+        if: matrix.os == 'ubuntu-latest'
+        run: mise run e2e:browser -- --with-deps
+      - name: Install Playwright browser
+        if: matrix.os != 'ubuntu-latest'
+        run: mise run e2e:browser
+      - run: mise run test:e2e
+@@end
+      - run: mise run build
+@@if rust
+      - name: Keep the Rust test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rust-tests-${{ matrix.os }}
+          path: target/llvm-cov-target/nextest/ci/junit.xml
+          if-no-files-found: ignore
+@@end

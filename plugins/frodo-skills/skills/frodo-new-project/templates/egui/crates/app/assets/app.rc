@@ -1,0 +1,35 @@
+// The Windows program's icon and version. build.rs fills in the {{...}} values and compiles it; edit the words
+// here. Numbers stand for winver.h's names, so no Windows header is needed.
+
+// The program's icon: the first icon resource is the one Explorer and the taskbar show.
+1 ICON "{{ICON}}"
+
+// VS_VERSION_INFO
+1 VERSIONINFO
+FILEVERSION {{VERSION_COMMA}}
+PRODUCTVERSION {{VERSION_COMMA}}
+// VS_FFI_FILEFLAGSMASK, no flags, VOS_NT_WINDOWS32, VFT_APP
+FILEFLAGSMASK 0x3F
+FILEFLAGS 0x0
+FILEOS 0x40004
+FILETYPE 0x1
+FILESUBTYPE 0x0
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    // The language (%%htmlLang%%), Unicode
+    BLOCK "%%windowsLanguage%%04B0"
+    BEGIN
+      VALUE "FileDescription", "%%title%%"
+      VALUE "ProductName", "%%title%%"
+      VALUE "FileVersion", "{{VERSION}}"
+      VALUE "ProductVersion", "{{VERSION}}"
+      VALUE "InternalName", "%%name%%"
+      VALUE "OriginalFilename", "%%name%%.exe"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x%%windowsLanguage%%, 1200
+  END
+END

@@ -1,0 +1,11 @@
+{
+  "name": "%%scope%%/tooling",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./tsconfig/*": "./tsconfig/*"
+  },
+  "devDependencies": {
+    "typescript": "catalog:"
+  }
+}

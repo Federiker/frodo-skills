@@ -1,0 +1,18 @@
+{
+  "name": "%%scope%%/fake-llm",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "bun src/main.ts",
+    "typecheck": "tsc --build",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "%%scope%%/tooling": "workspace:*",
+    "@anthropic-ai/sdk": "catalog:",
+    "@types/bun": "catalog:",
+    "openai": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

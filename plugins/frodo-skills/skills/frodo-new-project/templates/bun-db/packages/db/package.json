@@ -1,0 +1,33 @@
+{
+  "name": "%%scope%%/db",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "db:generate": "drizzle-kit generate",
+    "db:studio": "drizzle-kit studio",
+    "typecheck": "tsc --build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+@@if sqlite
+    "@libsql/client": "catalog:",
+@@end
+@@if postgres
+    "postgres": "catalog:",
+@@end
+    "drizzle-orm": "catalog:"
+  },
+  "devDependencies": {
+    "%%scope%%/tooling": "workspace:*",
+@@if postgres
+    "@electric-sql/pglite": "catalog:",
+@@end
+    "@types/bun": "catalog:",
+    "drizzle-kit": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

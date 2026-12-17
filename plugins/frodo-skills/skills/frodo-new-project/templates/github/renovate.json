@@ -1,0 +1,83 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Weekly, grouped dependency updates (owner decision, %%date%%).",
+  "extends": ["config:recommended"],
+  "schedule": ["before 6am on monday"],
+  "minimumReleaseAge": "7 days",
+  "commitMessagePrefix": "[deps]",
+  "commitMessageLowerCase": "never",
+  "labels": ["dependencies"],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 6am on the first day of the month"]
+  },
+  "packageRules": [
+@@if tauri
+    {
+      "groupName": "Tauri",
+      "matchPackageNames": ["@tauri-apps/**", "tauri", "tauri-*"]
+    },
+@@end
+@@if egui
+    {
+      "groupName": "egui",
+      "matchPackageNames": ["egui", "eframe", "egui_kittest", "egui-phosphor"]
+    },
+@@end
+@@if react
+    {
+      "groupName": "React, Vite and Testing Library",
+      "matchPackageNames": ["react", "react-dom", "@types/react*", "vite", "@vitejs/**", "@testing-library/**", "happy-dom"]
+    },
+@@end
+@@if ts
+    {
+      "groupName": "Vitest",
+      "matchPackageNames": ["vitest", "@vitest/**"]
+    },
+@@end
+@@if site
+    {
+      "groupName": "Astro",
+      "matchPackageNames": ["astro", "@astrojs/**"]
+    },
+@@end
+@@if mcp
+    {
+      "groupName": "MCP",
+      "matchPackageNames": ["@modelcontextprotocol/**", "rmcp"]
+    },
+@@end
+@@if otel
+    {
+      "groupName": "OpenTelemetry",
+      "matchPackageNames": ["@opentelemetry/**", "opentelemetry*", "tracing-opentelemetry"]
+    },
+@@end
+@@if bun db
+    {
+      "groupName": "Drizzle",
+      "matchPackageNames": ["drizzle-orm", "drizzle-kit"]
+    },
+@@end
+@@if rust
+    {
+      "groupName": "Rust minor and patch updates",
+      "matchManagers": ["cargo"],
+      "matchUpdateTypes": ["minor", "patch"]
+    },
+@@end
+    {
+      "groupName": "Linting and formatting",
+      "matchPackageNames": ["@biomejs/biome", "knip", "typescript"]
+    },
+    {
+      "groupName": "Developer tools (mise)",
+      "matchManagers": ["mise"]
+    },
+    {
+      "groupName": "GitHub Actions",
+      "matchManagers": ["github-actions"]
+    }
+  ]
+}

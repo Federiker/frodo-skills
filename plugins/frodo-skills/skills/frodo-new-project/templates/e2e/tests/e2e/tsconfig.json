@@ -1,0 +1,9 @@
+{
+  "extends": "%%scope%%/tooling/tsconfig/base.json",
+  "compilerOptions": {
+    "composite": true,
+    "rootDir": ".",
+    "types": ["bun"]
+  },
+  "include": ["**/*.ts"]
+}

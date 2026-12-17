@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "%%name%%": {
+@@if bun
+      "command": "bun",
+      "args": ["packages/mcp/src/main.ts"]
+@@else
+      "command": "cargo",
+      "args": ["run", "--quiet", "--package", "%%snake%%_mcp"]
+@@end
+    }
+  }
+}

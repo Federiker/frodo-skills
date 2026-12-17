@@ -1,0 +1,10 @@
+{
+  "extends": "%%scope%%/tooling/tsconfig/base.json",
+  "compilerOptions": {
+    "composite": true,
+    "rootDir": ".",
+    "types": ["bun"]
+  },
+  "include": ["src/**/*.ts", "tests/**/*.ts"],
+  "references": [{ "path": "../core" }]
+}

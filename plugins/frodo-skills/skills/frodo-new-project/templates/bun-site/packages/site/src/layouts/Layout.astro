@@ -1,0 +1,29 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = "%%description%%" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="%%htmlLang%%">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to the content</a>
+    <header class="site-header">
+      <a class="brand" href="/">%%title%%</a>
+    </header>
+    <main id="content">
+      <slot />
+    </main>
+  </body>
+</html>

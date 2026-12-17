@@ -1,0 +1,19 @@
+[package]
+name = "%%snake%%_cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+@@if private
+publish.workspace = true
+@@end
+
+[[bin]]
+name = "%%name%%"
+path = "src/main.rs"
+
+[dependencies]
+%%snake%%_core.workspace = true
+
+[lints]
+workspace = true

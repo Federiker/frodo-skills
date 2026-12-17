@@ -1,0 +1,77 @@
+# Local settings. Copy this file to `.env` (ignored by Git) and fill in what you have: mise loads
+# `.env` for every `mise run` task and shell. Never commit secrets; keep real keys out of this file.
+# Use the project's own names: a variable here reaches every program run in this folder, so never
+# set another tool's settings (ANTHROPIC_BASE_URL, for one, would send Claude Code to a fake).
+@@if postgres
+
+# The embedded Postgres started by `bun run dev:start` (scripts/services/postgres.ts).
+DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/%%snake%%
+@@end
+@@if bun sqlite
+
+# The SQLite database (packages/db), a file in data/ (not in Git).
+DATABASE_URL=file:data/%%snake%%.db
+@@end
+@@if rust sqlite
+
+# The SQLite database (crates/db), a file in data/ (not in Git).
+DATABASE_URL=sqlite://data/%%snake%%.db
+@@end
+@@if maildev
+
+# MailDev (scripts/services/maildev.ts): SMTP on 1025, its web interface on http://127.0.0.1:1080.
+SMTP_HOST=127.0.0.1
+SMTP_PORT=1025
+@@end
+@@if fakecloud
+
+# fakecloud, the local AWS (ecosystem.config.cjs): every AWS SDK and the aws CLI use this endpoint
+# and these dummy credentials, so nothing reaches a real account. Remove them to use real AWS.
+AWS_ENDPOINT_URL=http://127.0.0.1:4566
+AWS_ACCESS_KEY_ID=test
+AWS_SECRET_ACCESS_KEY=test
+AWS_REGION=us-east-1
+@@end
+@@if oauth
+
+# The mock OAuth / OpenID Connect issuer (scripts/services/oauth.ts).
+OAUTH_ISSUER=http://127.0.0.1:9400
+@@end
+@@if mockoon
+
+# The fake third-party API (mocks/api.json, served by Mockoon).
+MOCK_API_URL=http://127.0.0.1:3100
+@@end
+@@if dodo
+
+# Dodo Payments (subscriptions and payments): the local fake (mocks/dodo-payments.json, served by Mockoon),
+# which accepts any test-mode key. For real: https://test.dodopayments.com with a dodo_test_ key, then
+# https://live.dodopayments.com with a live one, never written here.
+DODO_PAYMENTS_URL=http://127.0.0.1:3200
+DODO_PAYMENTS_API_KEY=dodo_test_local_fake
+# The webhooks' signing secret (whsec_…, from Dodo's dashboard); the fake sends no webhooks.
+# DODO_PAYMENTS_WEBHOOK_KEY=
+@@end
+@@if fakellm
+
+# The fake model API (packages/fake-llm): pass it as the SDK's base URL in development.
+FAKE_LLM_URL=http://127.0.0.1:4010
+@@end
+@@if otel
+
+# Traces go to the local Jaeger (http://127.0.0.1:16686); remove to turn tracing off.
+OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:4318
+@@end
+@@if rust otel
+RUST_LOG=info
+@@end
+@@if server
+
+# The server's port (packages/server).
+PORT=3000
+@@end
+@@if bun mcp
+
+# The MCP server's port with `--http` (packages/mcp).
+MCP_PORT=3001
+@@end

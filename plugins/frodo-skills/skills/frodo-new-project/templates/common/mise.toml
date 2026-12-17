@@ -1,0 +1,402 @@
+# Developer tools, pinned (owner decision, %%date%%; see docs/development.md).
+# `mise install` installs them; scripts/install.bat and scripts/install.sh set up a whole machine.
+@@if rust
+# Rust itself is pinned in rust-toolchain.toml and installed by rustup.
+@@end
+min_version = "%%v.mise%%"
+
+[settings]
+# mise.lock records each tool's exact version and checksums, as bun.lock does for the packages.
+lockfile = true
+
+[env]
+# The packages' programs (biome, knip, tsc…) run without `bun x`.
+_.path = ["{{config_root}}/node_modules/.bin"]
+# Local settings (`.env.example`).
+_.file = ".env"
+
+[tools]
+bun = "%%v.bun%%"
+@@if ts|pm2|mcp
+# Vitest, Playwright and pm2 run on Node (Bun stays the package manager and runs the scripts).
+node = "%%v.node%%"
+@@end
+@@if rust
+# Lets the `cargo:` tools below install prebuilt binaries instead of compiling.
+cargo-binstall = "%%v.cargoBinstall%%"
+"cargo:cargo-nextest" = "%%v.cargoNextest%%"
+"cargo:cargo-machete" = "%%v.cargoMachete%%"
+"cargo:cargo-llvm-cov" = "%%v.cargoLlvmCov%%"
+cargo-deny = "%%v.cargoDeny%%"
+@@end
+typos = "%%v.typos%%"
+lychee = "%%v.lychee%%"
+lefthook = "%%v.lefthook%%"
+@@if egui
+# cargo-packager makes the Windows installer (NSIS) in `mise run release`.
+"cargo:cargo-packager" = "%%v.cargoPackager%%"
+@@end
+@@if pm2
+# pm2 runs the local services. From mise, not node_modules: there is one pm2 daemon per user (on
+# Windows pm2 cannot run one per project), and it keeps running from where it was first started, so it
+# must outlive any project.
+"npm:pm2" = "%%v.pm2%%"
+@@end
+@@if python
+# uv runs everything Python and installs Python itself (.python-version); never pip or a bare venv.
+uv = "%%v.uv%%"
+@@end
+@@if fakecloud
+# fakecloud (the local AWS, run by pm2): a release binary on Linux and macOS; built from crates.io on
+# Windows, which has none (the first `mise install` there takes about half an hour).
+"github:faiscadev/fakecloud" = { version = "%%v.fakecloud%%", os = ["linux", "macos"] }
+"cargo:fakecloud" = { version = "%%v.fakecloud%%", os = ["windows"] }
+@@end
+@@if otel
+# Jaeger (the local trace viewer, run by pm2).
+"github:jaegertracing/jaeger" = { version = "%%v.jaeger%%", asset_pattern = "jaeger-{version}-*" }
+@@end
+
+# The repository's commands: `mise run <task>` (`mise tasks` lists them). Arguments after the
+# task's name are passed on. The packages' own scripts stay in their package.json
+# (`bun run --filter <package> <script>`).
+@@if pm2
+# The local services run under pm2, through the root package.json's scripts: `bun run dev:start`,
+# `dev:stop`, `dev:restart`, `dev:status` and `dev:logs` (ecosystem.config.cjs).
+@@end
+
+# Develop.
+@@if pm2
+[tasks.dev]
+description = "Start the local services with pm2 (ecosystem.config.cjs)"
+run = "bun run dev:start"
+
+[tasks."dev:stop"]
+description = "Stop the local services and remove them from pm2"
+run = "bun run dev:stop"
+
+@@end
+@@if tauri
+[tasks."tauri:dev"]
+description = "The native desktop app"
+run = "bun run --filter %%scope%%/app tauri:dev"
+
+[tasks."ui:dev"]
+description = "Vite browser preview of the app's interface (no native commands)"
+run = "bun run --filter %%scope%%/app dev"
+
+[tasks."tauri:build"]
+description = "The desktop app and its installers (target/release/bundle; on Windows the NSIS .exe only)"
+run = "bun run --filter %%scope%%/app tauri:build"
+
+[tasks.release]
+description = "The program and its installer (.exe) for Windows x64 and arm64, in dist/ (--x64 or --arm64 for one)"
+run = "bun scripts/release.ts"
+
+@@end
+@@if egui
+[tasks."app:dev"]
+description = "The desktop app, built and run (a debug build)"
+run = "cargo run -p %%snake%%_app"
+
+[tasks.icons]
+description = "Write the app's icon.ico and icon.png from crates/app/assets/icon.svg"
+run = "bun scripts/icons.ts"
+
+[tasks.screenshots]
+description = "Draw the interface into docs/screenshots/ (no window needed; not part of CI)"
+run = "cargo test -p %%snake%%_app --test screenshots -- --ignored"
+
+[tasks.release]
+description = "The program and its installer (.exe) for Windows x64 and arm64, in dist/ (--x64 or --arm64 for one)"
+run = "bun scripts/release.ts"
+
+@@end
+@@if site
+[tasks."site:dev"]
+description = "The website's Astro dev server (http://127.0.0.1:4321)"
+run = "bun run --filter %%scope%%/site dev"
+
+[tasks."site:build"]
+description = "Type-check and build the website (packages/site/dist)"
+run = "bun run --filter %%scope%%/site build"
+
+@@end
+@@if bun web
+[tasks."web:dev"]
+description = "The web interface's Vite dev server"
+run = "bun run --filter %%scope%%/web dev"
+
+@@end
+@@if bun server
+[tasks."server:dev"]
+description = "The server, restarted when its sources change"
+run = "bun run --filter %%scope%%/server dev"
+
+@@end
+@@if bun cli
+[tasks.cli]
+description = "Run the command-line program from its sources (arguments after the task's name)"
+run = "bun packages/cli/src/main.ts"
+
+@@end
+@@if rust !tauri cli
+[tasks.cli]
+description = "Run the command-line program (arguments after `--`)"
+run = "cargo run -p %%snake%%_cli --"
+
+@@end
+@@if bun mcp
+[tasks.mcp]
+description = "Run the MCP server over stdio (`-- --http` for Streamable HTTP on port 3001)"
+run = "bun packages/mcp/src/main.ts"
+
+@@end
+@@if rustmcp
+[tasks.mcp]
+description = "Run the MCP server over stdio"
+run = "cargo run --quiet -p %%snake%%_mcp"
+
+@@end
+@@if mcp
+[tasks."mcp:inspect"]
+description = "Open the MCP Inspector on the MCP server, to call its tools by hand"
+run = "bun run mcp:inspect"
+
+@@end
+@@if bun db
+[tasks."db:generate"]
+description = "Write a migration from the schema changes (packages/db/migrations)"
+run = "bun run --filter %%scope%%/db db:generate"
+
+[tasks."db:migrate"]
+description = "Apply the pending migrations to DATABASE_URL"
+run = "bun packages/db/src/main.ts"
+
+@@end
+@@if rust postgres
+[tasks."db:up"]
+description = "Start the embedded Postgres under pm2 unless it is running (the Rust tests need it)"
+run = "bun scripts/db-up.ts"
+
+@@end
+# Build.
+[tasks.build]
+@@if tauri site
+description = "Production frontend build, and the website"
+run = ["bun run --filter %%scope%%/app build", "bun run --filter %%scope%%/site build"]
+@@end
+@@if tauri !site
+description = "Production frontend build"
+run = "bun run --filter %%scope%%/app build"
+@@end
+@@if bun
+description = "Build every package that has a build script"
+run = "bun run --filter \"%%scope%%/*\" build"
+@@end
+@@if rust !tauri site
+description = "Release build of the workspace, and the website"
+run = ["cargo build --workspace --release", "bun run --filter %%scope%%/site build"]
+@@end
+@@if rust !tauri !site
+description = "Release build of the workspace"
+run = "cargo build --workspace --release"
+@@end
+
+[tasks.clean]
+description = "Remove build outputs and caches"
+run = "bun scripts/clean.ts"
+
+# Check.
+[tasks.check]
+description = "Biome (formatting and lint), without writing, as CI runs it"
+run = "biome ci"
+
+[tasks.lint]
+description = "Biome lint rules"
+run = "biome lint"
+
+[tasks.format]
+description = "Format the TypeScript, JSON and CSS"
+run = "biome format --write"
+
+[tasks."format:check"]
+description = "Check the formatting"
+run = "biome format"
+
+[tasks.fix]
+description = "Format and apply the safe fixes"
+run = [
+  "biome check --write",
+@@if rust
+  "cargo fmt --all",
+@@end
+@@if python
+  "uv run --frozen ruff check --fix",
+  "uv run --frozen ruff format",
+@@end
+]
+
+[tasks.typecheck]
+@@if site
+description = "TypeScript check of every package and the scripts (tsc --build, incremental), and the website (astro check)"
+run = ["tsc --build", "bun run --filter %%scope%%/site typecheck"]
+@@else
+description = "TypeScript check of every package and the scripts (tsc --build, incremental)"
+run = "tsc --build"
+@@end
+
+[tasks.knip]
+description = "Unused files, dependencies and exports"
+run = "knip"
+
+[tasks.spell]
+description = "Spelling (typos.toml)"
+run = "typos"
+
+[tasks.links]
+description = "Broken links in the Markdown files"
+run = "bun scripts/links.ts"
+
+[tasks.audit]
+@@if rust
+description = "Advisories, licences, bans and sources (--js or --rust for one side)"
+@@else
+description = "Unused code and known vulnerabilities in the packages"
+@@end
+run = "bun scripts/audit.ts"
+@@if rust
+
+[tasks."rust:check"]
+description = "cargo check of the workspace"
+run = "cargo check --workspace --all-targets"
+
+[tasks."rust:fmt"]
+description = "Check the Rust formatting"
+run = "cargo fmt --all --check"
+
+[tasks."rust:clippy"]
+description = "Clippy, warnings denied"
+run = "cargo clippy --workspace --all-targets -- --deny warnings"
+
+[tasks."rust:machete"]
+description = "Unused Rust dependencies"
+run = "cargo machete"
+
+[tasks."rust:deny"]
+description = "Rust licences, bans and sources (advisories run weekly in CI)"
+run = "cargo deny check licenses bans sources"
+@@end
+@@if python
+
+[tasks."py:lint"]
+description = "Ruff lint rules on the Python side (pyproject.toml)"
+run = "uv run --frozen ruff check"
+
+[tasks."py:format"]
+description = "Check the Python formatting"
+run = "uv run --frozen ruff format --check"
+
+[tasks."py:typecheck"]
+description = "ty type-check of the Python side"
+run = "uv run --frozen ty check"
+@@end
+
+# Test.
+@@if ts
+[tasks.test]
+description = "Every package's TypeScript tests"
+run = "vitest run"
+
+[tasks.coverage]
+description = "The TypeScript tests, at %%coverage%%% coverage or more"
+run = "vitest run --coverage"
+
+@@end
+@@if e2e
+[tasks."test:e2e"]
+description = "Playwright tests (install the browser once with e2e:browser)"
+run = "bun run --filter %%scope%%/e2e test"
+
+[tasks."e2e:browser"]
+description = "Install Playwright's browser (--with-deps adds its Linux system packages)"
+dir = "tests/e2e"
+run = "bun x playwright install chromium"
+
+@@end
+@@if rust
+[tasks."rust:test"]
+description = "The Rust tests, with nextest when installed"
+@@if postgres
+depends = ["db:up"]
+@@end
+run = "bun scripts/rust-test.ts"
+
+[tasks."rust:coverage"]
+description = "The Rust tests, at %%coverage%%% coverage or more (CI adds --profile ci); main.rs files stay thin and are not counted"
+@@if postgres
+depends = ["db:up"]
+@@end
+run = 'cargo llvm-cov nextest --workspace --ignore-filename-regex "main\.rs$" --fail-under-lines %%coverage%% --fail-under-regions %%coverage%%'
+
+@@end
+@@if python
+[tasks."py:test"]
+description = "The Python tests (pytest)"
+run = "uv run --frozen pytest"
+
+[tasks."py:coverage"]
+description = "The Python tests, at %%coverage%%% coverage or more"
+run = "uv run --frozen pytest --cov"
+
+@@end
+[tasks.bench]
+description = "Every benchmark (not part of CI): compare the numbers by hand between commits"
+run = [
+@@if bun|tauri|site
+  "bun run --filter \"%%scope%%/*\" bench",
+@@end
+@@if rust
+  "cargo bench --workspace",
+@@end
+]
+
+# What CI's Checks workflow runs, in its order: the quick checks first, so they fail fast.
+[tasks.ci]
+description = "Every check CI runs"
+run = [
+@@if rust python
+  { tasks = ["check", "rust:fmt", "py:lint", "py:format", "spell", "links", "knip"] },
+@@end
+@@if rust !python
+  { tasks = ["check", "rust:fmt", "spell", "links", "knip"] },
+@@end
+@@if !rust python
+  { tasks = ["check", "py:lint", "py:format", "spell", "links", "knip"] },
+@@end
+@@if !rust !python
+  { tasks = ["check", "spell", "links", "knip"] },
+@@end
+@@if python
+  { tasks = ["typecheck", "py:typecheck"] },
+@@else
+  { task = "typecheck" },
+@@end
+@@if rust
+  { tasks = ["rust:machete", "rust:deny"] },
+  { task = "rust:clippy" },
+@@end
+@@if ts
+  { task = "coverage" },
+@@end
+@@if rust
+  { task = "rust:coverage" },
+@@end
+@@if python
+  { task = "py:coverage" },
+@@end
+@@if e2e
+  { task = "test:e2e" },
+@@end
+  { task = "build" },
+]

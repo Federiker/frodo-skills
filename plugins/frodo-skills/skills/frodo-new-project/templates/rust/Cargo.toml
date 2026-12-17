@@ -1,0 +1,118 @@
+[workspace]
+resolver = "3"
+members = [
+  "crates/*",
+@@if tauri
+  "packages/app/src-tauri",
+@@end
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "%%v.rustMinor%%"
+license = "%%license%%"
+@@if private
+# Not published to crates.io; cargo-deny skips these crates' own licence.
+publish = false
+@@end
+
+# Every dependency is declared here once and taken with `<name>.workspace = true`.
+[workspace.dependencies]
+%%snake%%_core = { path = "crates/core" }
+@@if rustmcp
+%%snake%%_mcp = { path = "crates/mcp" }
+@@end
+@@if db
+%%snake%%_db = { path = "crates/db" }
+@@end
+@@if otel
+%%snake%%_telemetry = { path = "crates/telemetry" }
+@@end
+@@if egui
+%%snake%%_instance = { path = "crates/instance" }
+@@end
+divan = "%%v.crateDivan%%"
+proptest = "%%v.crateProptest%%"
+@@if rustmcp
+rmcp = { version = "%%v.crateRmcp%%", default-features = false, features = ["server", "macros", "transport-io"] }
+schemars = "%%v.crateSchemars%%"
+@@end
+@@if rustmcp|db
+tokio = { version = "%%v.crateTokio%%", features = ["macros", "rt-multi-thread"] }
+@@end
+@@if rustmcp|egui
+serde = { version = "%%v.crateSerde%%", features = ["derive"] }
+@@end
+@@if rustmcp|egui
+serde_json = "%%v.crateSerdeJson%%"
+@@end
+@@if sqlite
+# Queries are checked by the tests at run time, so building needs no database.
+sqlx = { version = "%%v.crateSqlx%%", default-features = false, features = ["runtime-tokio", "macros", "migrate", "sqlite"] }
+@@end
+@@if postgres
+# Queries are checked by the tests at run time, so building needs no database.
+sqlx = { version = "%%v.crateSqlx%%", default-features = false, features = ["runtime-tokio", "macros", "migrate", "postgres"] }
+@@end
+@@if otel
+opentelemetry = "%%v.crateOpentelemetry%%"
+opentelemetry-otlp = { version = "%%v.crateOpentelemetry%%", default-features = false, features = ["http-proto", "reqwest-blocking-client", "trace"] }
+opentelemetry_sdk = "%%v.crateOpentelemetry%%"
+tracing = "%%v.crateTracing%%"
+tracing-opentelemetry = "%%v.crateTracingOpentelemetry%%"
+tracing-subscriber = { version = "%%v.crateTracingSubscriber%%", features = ["env-filter"] }
+@@end
+@@if egui
+# The desktop app: eframe on wgpu (Direct3D 12 on Windows, natively on arm64 too), egui's own fonts left out
+# (the app bundles Now), its settings kept by eframe (persistence).
+eframe = { version = "%%v.crateEgui%%", default-features = false, features = ["accesskit", "persistence", "wgpu", "wayland", "x11"] }
+egui = "%%v.crateEgui%%"
+egui-phosphor = "%%v.crateEguiPhosphor%%"
+egui_kittest = { version = "%%v.crateEgui%%", features = ["eframe", "wgpu"] }
+embed-resource = "%%v.crateEmbedResource%%"
+image = { version = "%%v.crateImage%%", default-features = false, features = ["png"] }
+# One instance at a time (crates/instance): a local socket, a named pipe on Windows; the user's name keeps each
+# user's instance apart.
+interprocess = "%%v.crateInterprocess%%"
+whoami = { version = "%%v.crateWhoami%%", default-features = false, features = ["std"] }
+# The crash log's times.
+jiff = "%%v.crateJiff%%"
+tempfile = "%%v.crateTempfile%%"
+@@end
+@@if tauri
+tauri = { version = "%%v.crateTauri%%", features = [] }
+tauri-build = { version = "%%v.crateTauriBuild%%", features = [] }
+tauri-plugin-single-instance = "%%v.crateTauriPluginSingleInstance%%"
+@@end
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+# Panics outside tests are explicit (`#[expect(..., reason = ...)]`); tests may unwrap (clippy.toml).
+unwrap_used = "warn"
+expect_used = "warn"
+
+# Less debug info in dev builds and tests: line tables for our crates (enough
+# for backtraces), none for dependencies. Smaller files, faster linking.
+[profile.dev]
+debug = "line-tables-only"
+
+# Dependencies built with some optimisation: built once, they make the tests (an egui window's above all) about three
+# times faster, while our own crates still build as fast as before.
+[profile.dev.package."*"]
+debug = false
+opt-level = 1
+
+# Full debug info for our crates in debugger sessions (`cargo build --profile
+# debugging`, used by .vscode/launch.json); line tables only for dependencies.
+# Kept in target/debugging so it never invalidates the everyday dev build.
+[profile.debugging]
+inherits = "dev"
+debug = true
+
+[profile.debugging.package."*"]
+debug = "line-tables-only"
