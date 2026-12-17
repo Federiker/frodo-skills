@@ -1,5 +1,5 @@
 ---
-name: frodo-new-project
+name: new-project
 description: Scaffolds a new Bun, Rust, Tauri or egui project (Python only via uv) in an empty folder; asks about the project, then generates the workspace, tooling, tests, docs, .claude setup and pm2 services, and checks that it all passes. Use when the owner asks to start, create or scaffold a new project.
 argument-hint: "<what the project is>"
 ---
