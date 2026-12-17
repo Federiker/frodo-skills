@@ -1,0 +1,26 @@
+---
+import PageHeader from "../../../components/PageHeader.astro";
+import PostList from "../../../components/PostList.astro";
+import Layout from "../../../layouts/Layout.astro";
+import { href, localePaths } from "../../../lib/paths";
+import { getPosts } from "../../../lib/posts";
+import { type Locale, translator } from "../../../strings";
+
+export const getStaticPaths = localePaths;
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = translator(locale);
+const posts = await getPosts(locale);
+---
+
+<Layout locale={locale} path="/blog/" title={t("blog.title")} description={t("blog.description")}>
+  <div class="page">
+    <PageHeader title={t("blog.title")} lead={t("blog.lead")} />
+    {posts.length > 0 ? <PostList posts={posts} locale={locale} /> : <p>{t("blog.none")}</p>}
+    <p><a href={href(locale, "/rss.xml")}>{t("blog.feed")}</a></p>
+  </div>
+</Layout>

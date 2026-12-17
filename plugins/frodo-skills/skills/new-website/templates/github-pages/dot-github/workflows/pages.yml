@@ -1,0 +1,41 @@
+name: Pages
+
+# Publishes the site to GitHub Pages, by hand only (Actions › Pages › Run workflow). In the repository's
+# settings, Pages › Source must be "GitHub Actions". The site is built for the root of its address
+# (a custom domain, or <user>.github.io), not for a subfolder.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Publish
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+@@if lfs
+        with:
+          lfs: true
+@@end
+      - uses: jdx/mise-action@v5
+      - run: bun install --frozen-lockfile
+      - run: cp .env.example .env
+      - run: mise run build
+      - run: mise run site:check
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,12 @@
+{
+  "title": "Crediti",
+  "description": "I caratteri e le immagini usati da questo sito, chi li ha fatti e con quali licenze.",
+  "lead": "Il lavoro di altri con cui è fatto questo sito, e le condizioni a cui lo condividono.",
+  "fontsTitle": "Caratteri",
+  "fontsText": "Serviti da questo sito, con le loro licenze.",
+  "fontLine": "{family}, licenza {licence}",
+  "picturesTitle": "Immagini",
+  "picturesOwn": "I disegni sono stati fatti per questo sito.",
+  "pictureLine": "{title}, {author}. Licenza: {licence}.",
+  "pictureSource": "Fonte"
+}

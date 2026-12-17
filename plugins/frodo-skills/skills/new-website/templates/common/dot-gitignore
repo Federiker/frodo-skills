@@ -1,0 +1,35 @@
+# Bun
+node_modules/
+bun.lockb
+
+# Build outputs
+dist/
+.astro/
+
+# Local editor / OS files
+.DS_Store
+Thumbs.db
+# Shared VS Code settings are tracked; anything else there stays personal.
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+
+# Local settings (`.env.example`)
+/.env
+
+# Local downloads, screenshots and disposable scripts
+/tmp/
+
+# Test reports
+/coverage/
+/playwright-report/
+/test-results/
+
+# Hosts' local state
+.wrangler/
+.netlify/
+
+# Claude Code agents' worktrees (each a full checkout)
+/.claude/worktrees/
+/.claude/settings.local.json

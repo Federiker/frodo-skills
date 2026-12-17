@@ -1,0 +1,13 @@
+---
+interface Props {
+  href: string;
+  /** The page's one main action is primary; the others are plain. */
+  primary?: boolean;
+  large?: boolean;
+  rel?: string;
+}
+
+const { href, primary = false, large = false, rel } = Astro.props;
+---
+
+<a class:list={["button", { "button-primary": primary, "button-large": large }]} href={href} rel={rel}><slot /></a>

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignoreExportsUsedInFile": true,
+  "treatConfigHintsAsErrors": true,
+  // Programs the scripts run that are not npm packages, but tools from mise.toml.
+  "ignoreBinaries": [
+    "lychee",
+@@if pm2
+    "pm2",
+@@end
+  ],
+  "rules": {
+    "files": "error",
+    "dependencies": "error",
+    "devDependencies": "error",
+    "unlisted": "error",
+    "binaries": "error",
+    "unresolved": "error",
+    "exports": "error",
+    "types": "error",
+    "nsExports": "error",
+    "nsTypes": "error",
+    "duplicates": "error",
+    "enumMembers": "error",
+    "cycles": "error",
+  },
+@@if pm2
+  // pm2 comes from mise, not package.json, so Knip's pm2 plugin (which reads ecosystem.config.cjs)
+  // is turned on by hand.
+  "pm2": true,
+@@end
+  // The scripts are run by mise tasks and the hooks, not imported.
+  "entry": ["scripts/*.ts", "tests/setup/sync.mjs"],
+  "project": ["src/**/*.{astro,ts,tsx}", "scripts/**/*.ts", "tests/**/*.ts"],
+}

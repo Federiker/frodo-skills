@@ -1,0 +1,32 @@
+---
+import Cards from "../../../components/Cards.astro";
+import PageHeader from "../../../components/PageHeader.astro";
+import Layout from "../../../layouts/Layout.astro";
+import { getGuides, guidePath } from "../../../lib/guides";
+import { href, localePaths } from "../../../lib/paths";
+import { type Locale, translator } from "../../../strings";
+
+export const getStaticPaths = localePaths;
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = translator(locale);
+const guides = await getGuides(locale);
+---
+
+<Layout locale={locale} path="/guide/" title={t("guide.title")} description={t("guide.description")}>
+  <div class="wide">
+    <PageHeader title={t("guide.title")} lead={t("guide.lead")} />
+    <Cards
+      level={2}
+      items={guides.map((guide) => ({
+        title: guide.data.title,
+        text: guide.data.description,
+        href: href(locale, guidePath(guide)),
+      }))}
+    />
+  </div>
+</Layout>

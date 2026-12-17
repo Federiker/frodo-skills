@@ -1,0 +1,25 @@
+---
+/*
+ * A faint drawing in the margin beside the text, as a child of a block in the section beside which it should sit. It
+ * takes its height from where it is written and its side from `main`, which clips it: so no ancestor between it and
+ * `main` may be positioned, and none may make a stacking context (a transform, an opacity, a z-index). It is hidden
+ * where the margin has no room, in print and in forced colours. The drawing is an SVG from src/art/, in currentColor.
+ */
+interface Props {
+  side: "left" | "right";
+  size?: "small" | "medium" | "large";
+  /** What it sits beside: it needs more room beside a `wide` column. */
+  column?: "page" | "wide";
+  /** Mirror it, so that it faces the content. */
+  flip?: boolean;
+}
+
+const { side, size = "medium", column = "page", flip = false } = Astro.props;
+---
+
+<div
+  class:list={["margin-figure", `margin-${side}`, `margin-${size}`, `margin-beside-${column}`, { "margin-flip": flip }]}
+  aria-hidden="true"
+>
+  <slot />
+</div>

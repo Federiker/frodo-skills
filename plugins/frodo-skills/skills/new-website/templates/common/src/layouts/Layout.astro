@@ -1,0 +1,132 @@
+---
+@@if analytics
+import Analytics from "../components/Analytics.astro";
+@@end
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { PRELOADED_FONTS } from "../font-files";
+import { alternates, href } from "../lib/paths";
+import { colour, readSchemes, readTokens } from "../lib/tokens";
+import { type Locale, LOCALE_CODES, translator } from "../strings";
+import tokensCss from "../styles/tokens.css?raw";
+
+import "../styles/global.css";
+
+interface Props {
+  locale: Locale;
+  /** The page's path without its language, as /about/. */
+  path: string;
+  /** The page's name, put before the site's in the tab's title; the home page gives none. */
+  title?: string | undefined;
+  /** The line search engines and link previews show; by default, what the site is. */
+  description?: string | undefined;
+  /** The picture link previews show, under `public/`, 1200 × 630; by default the language's social card. */
+  image?: string | undefined;
+  imageAlt?: string | undefined;
+  /** The languages the page exists in; by default all. */
+  locales?: readonly Locale[] | undefined;
+  /** When an article was published, which makes the page an article. */
+  published?: Date | undefined;
+  updated?: Date | undefined;
+  /** Asks search engines not to list the page. */
+  noindex?: boolean | undefined;
+}
+
+const { locale, path, title, published, updated, locales = LOCALE_CODES, noindex = false } = Astro.props;
+const t = translator(locale);
+const description = Astro.props.description ?? t("common.description");
+const image = Astro.props.image ?? `/social/${locale}.png`;
+const imageAlt = Astro.props.imageAlt ?? `${t("common.siteName")}: ${t("common.tagline")}`;
+const fullTitle = title ? t("common.pageTitle", { page: title }) : `${t("common.siteName")}: ${t("common.tagline")}`;
+
+const absolute = (address: string) => (Astro.site ? new URL(address, Astro.site).href : address);
+const canonical = absolute(href(locale, path));
+const translations = alternates(path, locales);
+const tokens = readTokens(tokensCss);
+const schemes = readSchemes(tokensCss);
+
+// What the page is, for search engines (schema.org).
+const website = { "@type": "WebSite", name: t("common.siteName"), url: absolute(href(locale, "/")), inLanguage: locale };
+const structured = published
+  ? {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: title,
+      description,
+      url: canonical,
+      image: absolute(image),
+      inLanguage: locale,
+      datePublished: published.toISOString(),
+      dateModified: (updated ?? published).toISOString(),
+      isPartOf: website,
+    }
+  : {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: fullTitle,
+      description,
+      url: canonical,
+      inLanguage: locale,
+      isPartOf: website,
+    };
+// No "<" inside a script, so no text can end it early.
+const json = JSON.stringify(structured).replaceAll("<", "\\u003c");
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+@@if themeswitch
+    <script is:inline src="/theme.js"></script>
+@@end
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : null}
+    {translations.length > 1 && translations.map((each) => (
+      <link rel="alternate" hreflang={each.locale} href={absolute(each.href)} />
+    ))}
+    {translations.length > 1 && translations.some((each) => each.isDefault) && (
+      <link rel="alternate" hreflang="x-default" href={absolute(translations.find((each) => each.isDefault)!.href)} />
+    )}
+@@if blog
+    <link rel="alternate" type="application/rss+xml" title={t("common.siteName")} href={href(locale, "/rss.xml")} />
+@@end
+    <meta name="color-scheme" content={schemes.join(" ")} />
+    {schemes.map((scheme) => (
+      <meta
+        name="theme-color"
+        content={colour(tokens, "background", scheme)}
+        media={schemes.length > 1 ? `(prefers-color-scheme: ${scheme})` : undefined}
+      />
+    ))}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    {PRELOADED_FONTS.map((font) => <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />)}
+    <meta property="og:type" content={published ? "article" : "website"} />
+    <meta property="og:site_name" content={t("common.siteName")} />
+    <meta property="og:title" content={title ?? fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={absolute(image)} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta property="og:locale" content={locale.replace("-", "_")} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={json} />
+@@if analytics
+    <Analytics />
+@@end
+  </head>
+  <body>
+    <a class="skip" href="#content">{t("common.skipToContent")}</a>
+    <SiteHeader locale={locale} path={path} translations={translations} />
+    <main id="content" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter locale={locale} path={path} translations={translations} />
+  </body>
+</html>

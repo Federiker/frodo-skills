@@ -1,0 +1,29 @@
+---
+import PageHeader from "../../components/PageHeader.astro";
+import Layout from "../../layouts/Layout.astro";
+import { localePaths } from "../../lib/paths";
+import { type Locale, translator } from "../../strings";
+
+export const getStaticPaths = localePaths;
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = translator(locale);
+---
+
+<Layout locale={locale} path="/privacy/" title={t("privacy.title")} description={t("privacy.description")}>
+  <div class="page">
+    <PageHeader title={t("privacy.title")} lead={t("privacy.lead")} />
+    <h2>{t("privacy.siteTitle")}</h2>
+    <ul class="checklist">
+      <li>{t("privacy.cookies")}</li>
+      <li>{t("privacy.analytics")}</li>
+      <li>{t("privacy.resources")}</li>
+    </ul>
+    <h2>{t("privacy.hostTitle")}</h2>
+    <p>{t("privacy.hostText")}</p>
+  </div>
+</Layout>

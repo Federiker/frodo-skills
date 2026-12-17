@@ -1,0 +1,80 @@
+/* What Markdown makes: posts, guide pages, answers. */
+.prose h2 {
+  font-size: calc(var(--h2) * 0.82);
+}
+.prose h2,
+.prose h3 {
+  scroll-margin-top: 1rem;
+}
+.prose ol,
+.prose ul {
+  padding-left: 1.4rem;
+  margin: 0 0 1rem;
+}
+.prose li {
+  margin-bottom: 0.35rem;
+}
+.prose li::marker {
+  color: var(--accent);
+}
+.prose img {
+  display: block;
+  margin: 1.75rem 0;
+  border-radius: var(--radius);
+}
+.prose blockquote {
+  margin: 1.75rem 0;
+  padding: 0.75rem 1.25rem;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--surface);
+}
+.prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+.prose code {
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+  background: var(--surface-raised);
+}
+.prose pre {
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.prose pre code {
+  padding: 0;
+  background: none;
+}
+.prose hr {
+  margin: 2.5rem auto;
+  width: 6rem;
+  border: 0;
+  border-top: 2px solid var(--line);
+}
+/* A table wider than the page scrolls on its own (src/lib/prose.ts). */
+.prose .scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 1rem 0 1.5rem;
+}
+.prose table {
+  border-collapse: collapse;
+  font-size: 0.95em;
+}
+.prose th,
+.prose td {
+  padding: 0.5rem 0.9rem 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.prose th {
+  font-weight: 600;
+  color: var(--muted);
+}
+.story p:not(.lead) {
+  font-size: 1.07em;
+}

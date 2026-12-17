@@ -1,0 +1,18 @@
+---
+// The mark and the name, in the header. The mark is src/art/mark.svg, also the favicon's drawing.
+import Mark from "../art/mark.svg";
+import { href } from "../lib/paths";
+import { type Locale, translator } from "../strings";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = translator(locale);
+---
+
+<a class="brand" href={href(locale, "/")} aria-label={t("common.home")}>
+  <Mark class="brand-mark" width={36} height={36} aria-hidden="true" />
+  <span>{t("common.siteName")}</span>
+</a>

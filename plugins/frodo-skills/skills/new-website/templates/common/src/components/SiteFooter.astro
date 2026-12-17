@@ -1,0 +1,29 @@
+---
+import { href } from "../lib/paths";
+import { FOOTER } from "../site";
+import { type Locale, translator } from "../strings";
+import Languages, { type Translation } from "./Languages.astro";
+
+interface Props {
+  locale: Locale;
+  path: string;
+  translations: Translation[];
+}
+
+const { locale, path, translations } = Astro.props;
+const t = translator(locale);
+---
+
+<footer class="site-footer">
+  <nav aria-label={t("common.footerNavigation")}>
+    <ul>
+      {FOOTER.map((link) => (
+        <li>
+          <a href={href(locale, link.path)} aria-current={path.startsWith(link.path) ? "page" : undefined}>{t(link.label)}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+  <Languages locale={locale} translations={translations} />
+  <p class="muted">{t("common.copyright", { year: new Date().getFullYear() })}</p>
+</footer>

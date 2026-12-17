@@ -1,0 +1,26 @@
+{
+  // Formatting: Biome for TypeScript, JavaScript, JSON and CSS (biome.json).
+  "editor.formatOnSave": true,
+  "editor.rulers": [120],
+  "[typescript]": { "editor.defaultFormatter": "biomejs.biome" },
+  "[typescriptreact]": { "editor.defaultFormatter": "biomejs.biome" },
+  "[javascript]": { "editor.defaultFormatter": "biomejs.biome" },
+  "[json]": { "editor.defaultFormatter": "biomejs.biome" },
+  "[jsonc]": { "editor.defaultFormatter": "biomejs.biome" },
+  "[css]": { "editor.defaultFormatter": "biomejs.biome" },
+  "[astro]": { "editor.formatOnSave": false },
+  "[markdown]": { "editor.formatOnSave": false, "editor.rulers": [80] },
+  "[toml]": { "editor.defaultFormatter": "tombi-toml.tombi" },
+
+  // TypeScript: the workspace's compiler, and imports without ".js".
+  "js/ts.tsdk.path": "node_modules/typescript/lib",
+  "js/ts.tsdk.promptToUseWorkspaceVersion": true,
+  "js/ts.preferences.importModuleSpecifierEnding": "minimal",
+  "js/ts.preferences.quoteStyle": "double",
+
+  // Keep build outputs, caches and scratch data out of search and the file watcher.
+  "search.exclude": { "**/dist": true, "**/node_modules": true, "**/coverage": true, "tmp": true, "bun.lock": true },
+  "files.watcherExclude": { "**/node_modules/**": true, "**/dist/**": true, "tmp/**": true },
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true
+}

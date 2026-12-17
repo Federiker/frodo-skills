@@ -1,0 +1,14 @@
+# Local settings. Copy this file to `.env` (ignored by Git) and fill in what you have: mise loads
+# `.env` for every `mise run` task and shell. Never commit secrets; keep real keys out of this file.
+
+# The site's public address, when it is not the one in src/site.ts (a preview, say).
+# SITE_URL=%%url%%
+
+# An installed browser for the pictures and the browser tests, instead of Playwright's own: chrome or msedge.
+# SITE_BROWSER_CHANNEL=
+@@if cloudflare
+
+# Cloudflare Pages (`mise run deploy`): an API token with Account › Cloudflare Pages › Edit, and the account's ID.
+# CLOUDFLARE_API_TOKEN=
+# CLOUDFLARE_ACCOUNT_ID=
+@@end

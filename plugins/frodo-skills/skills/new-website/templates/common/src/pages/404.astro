@@ -1,0 +1,18 @@
+---
+// The host shows this page for an address that is not there, in the site's default language.
+import Button from "../components/Button.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Layout from "../layouts/Layout.astro";
+import { href } from "../lib/paths";
+import { DEFAULT_LOCALE, translator } from "../strings";
+
+const t = translator(DEFAULT_LOCALE);
+---
+
+<Layout locale={DEFAULT_LOCALE} path="/404/" title={t("notFound.title")} description={t("notFound.lead")} locales={[DEFAULT_LOCALE]} noindex>
+  <div class="page">
+    <PageHeader title={t("notFound.title")} lead={t("notFound.lead")}>
+      <p class="actions"><Button href={href(DEFAULT_LOCALE, "/")} primary>{t("notFound.home")}</Button></p>
+    </PageHeader>
+  </div>
+</Layout>

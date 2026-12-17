@@ -1,0 +1,10 @@
+{
+  "title": "Blog",
+  "description": "scaffold: fill in",
+  "lead": "scaffold: fill in",
+  "none": "Non c’è ancora nulla.",
+  "updated": "Aggiornato il {date}",
+  "back": "Tutti gli articoli",
+  "feed": "Segui con RSS",
+  "latest": "Ultimi articoli"
+}

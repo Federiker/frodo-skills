@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- scaffold: fill in (the social card's look: the site's own) -->
+<meta charset="utf-8" />
+<style>
+  /* icons.ts fills in what is in double braces: the site's own fonts, colours, shape, mark and words. */
+  {{fonts}}
+  {{tokens}}
+  {{shape}}
+  :root { color-scheme: {{scheme}}; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    width: 1200px;
+    height: 630px;
+    padding: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-family: {{bodyFont}};
+    font-synthesis-weight: none;
+    color: var(--text);
+    background: radial-gradient(ellipse at 20% 0%, var(--glow), var(--background) 60%);
+    position: relative;
+    overflow: hidden;
+  }
+  .name { display: flex; align-items: center; gap: 20px; font: var(--display-weight) 36px {{displayFont}}; }
+  .name svg { width: 56px; height: 56px; color: var(--accent); }
+  .tagline { font: var(--display-weight) 84px/1.06 {{displayFont}}; letter-spacing: var(--display-tracking); max-width: 960px; text-wrap: balance; position: relative; }
+  .ground { position: absolute; right: -110px; top: -130px; width: 520px; color: var(--accent); opacity: 0.16; }
+  .ground svg { width: 100%; height: auto; }
+</style>
+<div class="ground">{{mark}}</div>
+<div class="name">{{mark}}<span>{{siteName}}</span></div>
+<div class="tagline">{{tagline}}</div>

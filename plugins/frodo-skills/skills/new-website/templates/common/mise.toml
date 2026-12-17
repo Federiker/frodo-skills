@@ -1,0 +1,136 @@
+# Developer tools, pinned (see docs/development.md). `mise install` installs them;
+# scripts/install.bat and scripts/install.sh set up a whole machine.
+min_version = "%%v.mise%%"
+
+[settings]
+# mise.lock records each tool's exact version and checksums, as bun.lock does for the packages.
+lockfile = true
+
+[env]
+# The packages' programs (astro, biome, knip…) run without `bun x`.
+_.path = ["{{config_root}}/node_modules/.bin"]
+# Local settings (`.env.example`).
+_.file = ".env"
+# No usage reports from Astro.
+ASTRO_TELEMETRY_DISABLED = "1"
+
+[tools]
+bun = "%%v.bun%%"
+# Astro, Vitest and Playwright run on Node (Bun stays the package manager and runs the scripts).
+node = "%%v.node%%"
+typos = "%%v.typos%%"
+lychee = "%%v.lychee%%"
+lefthook = "%%v.lefthook%%"
+@@if pm2
+# pm2 runs the dev server. From mise, not node_modules: there is one pm2 daemon per user (on
+# Windows pm2 cannot run one per project), and it keeps running from where it was first started, so it
+# must outlive any project.
+"npm:pm2" = "%%v.pm2%%"
+@@end
+
+# The repository's commands: `mise run <task>` (`mise tasks` lists them). Arguments after the
+# task's name are passed on.
+
+# Develop.
+[tasks.dev]
+description = "The dev server (http://127.0.0.1:4321)"
+run = "astro dev"
+
+[tasks.build]
+description = "Type-check and build the site (dist/)"
+run = ["astro check", "astro build"]
+
+[tasks.preview]
+description = "The built site (dist/) on http://127.0.0.1:4322"
+run = "bun scripts/serve.ts"
+
+[tasks.shots]
+description = "Pictures of every built page, light and dark, wide and phone, in tmp/screenshots (`--page=/about/` for one)"
+run = "bun scripts/shots.ts"
+
+[tasks.icons]
+description = "The icons and social cards in public/, made from favicon.svg, the colours, the fonts and the strings"
+run = "bun scripts/icons.ts"
+
+@@if cloudflare
+[tasks.deploy]
+description = "Build, check and upload the site to Cloudflare Pages (`--dry-run` uploads nothing)"
+run = "bun scripts/deploy.ts"
+
+@@end
+[tasks.clean]
+description = "Remove build outputs and caches"
+run = "bun scripts/clean.ts"
+
+# Check.
+[tasks.check]
+description = "Biome (formatting and lint), without writing, as CI runs it"
+run = "biome ci"
+
+[tasks.lint]
+description = "Biome lint rules"
+run = "biome lint"
+
+[tasks.format]
+description = "Format the TypeScript, JSON and CSS"
+run = "biome format --write"
+
+[tasks."format:check"]
+description = "Check the formatting"
+run = "biome format"
+
+[tasks.fix]
+description = "Format and apply the safe fixes"
+run = "biome check --write"
+
+[tasks.typecheck]
+description = "Type-check the pages, the components and the TypeScript (astro check)"
+run = "astro check"
+
+[tasks.knip]
+description = "Unused files, dependencies and exports"
+run = "knip"
+
+[tasks.spell]
+description = "Spelling (typos.toml)"
+run = "typos"
+
+[tasks.links]
+description = "Broken links in the Markdown documents"
+run = "bun scripts/links.ts"
+
+[tasks."site:check"]
+description = "The built pages (dist/): links, anchors, files, titles, descriptions, headings, alternative texts"
+run = "bun scripts/check-dist.ts"
+
+[tasks.audit]
+description = "Unused code and known vulnerabilities in the packages"
+run = "bun scripts/audit.ts"
+
+# Test.
+[tasks.test]
+description = "The unit tests (Vitest): every page renders, the strings, the colours' contrast"
+run = "vitest run"
+
+[tasks.coverage]
+description = "The unit tests, at 80% coverage or more"
+run = "vitest run --coverage"
+
+[tasks."test:e2e"]
+description = "Every built page in a browser, light and dark, wide and phone: accessibility, layout, errors (build first)"
+run = "playwright test"
+
+[tasks."e2e:browser"]
+description = "Install Playwright's browser (--with-deps adds its Linux system packages)"
+run = "playwright install chromium"
+
+# What CI's Checks workflow runs, in its order: the quick checks first, so they fail fast.
+[tasks.ci]
+description = "Every check CI runs"
+run = [
+  { tasks = ["check", "spell", "links", "knip"] },
+  { task = "coverage" },
+  { task = "build" },
+  { task = "site:check" },
+  { task = "test:e2e" },
+]

@@ -1,0 +1,49 @@
+---
+// Light or dark. Going back to what the system asks for forgets the choice. Hidden without JavaScript.
+import { type Locale, translator } from "../strings";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = translator(locale);
+---
+
+<button class="theme-switch" type="button" hidden data-to-light={t("common.themeToLight")} data-to-dark={t("common.themeToDark")}>
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+    <circle cx="12" cy="12" r="9"></circle>
+    <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"></path>
+  </svg>
+</button>
+
+<script>
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const root = document.documentElement;
+  const isDark = () => (root.dataset.theme ? root.dataset.theme === "dark" : system.matches);
+  const switches = document.querySelectorAll<HTMLButtonElement>(".theme-switch");
+
+  function label() {
+    for (const each of switches) {
+      each.hidden = false;
+      each.setAttribute("aria-label", (isDark() ? each.dataset.toLight : each.dataset.toDark) ?? "");
+    }
+  }
+
+  function change() {
+    const dark = !isDark();
+    if (dark === system.matches) delete root.dataset.theme;
+    else root.dataset.theme = dark ? "dark" : "light";
+    try {
+      if (root.dataset.theme) localStorage.setItem("theme", root.dataset.theme);
+      else localStorage.removeItem("theme");
+    } catch {
+      // No storage: the choice lasts for this page.
+    }
+    label();
+  }
+
+  for (const each of switches) each.addEventListener("click", change);
+  system.addEventListener("change", label);
+  label();
+</script>

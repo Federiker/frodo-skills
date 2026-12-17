@@ -1,0 +1,23 @@
+---
+import PageHeader from "../../components/PageHeader.astro";
+import Layout from "../../layouts/Layout.astro";
+import { localePaths } from "../../lib/paths";
+import { type Locale, type MessageKey, translator } from "../../strings";
+
+export const getStaticPaths = localePaths;
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = translator(locale);
+const paragraphs: MessageKey[] = ["about.p1", "about.p2"];
+---
+
+<Layout locale={locale} path="/about/" title={t("about.title")} description={t("about.description")}>
+  <article class="page story">
+    <PageHeader title={t("about.title")} lead={t("about.lead")} />
+    {paragraphs.map((paragraph) => <p>{t(paragraph)}</p>)}
+  </article>
+</Layout>

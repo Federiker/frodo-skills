@@ -1,0 +1,10 @@
+{
+  "recommendations": [
+    "astro-build.astro-vscode",
+    "biomejs.biome",
+    "vitest.explorer",
+    "ms-playwright.playwright",
+    "tombi-toml.tombi"
+  ],
+  "unwantedRecommendations": ["esbenp.prettier-vscode", "tamasfe.even-better-toml"]
+}

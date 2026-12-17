@@ -1,0 +1,468 @@
+/* Buttons */
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
+  background: var(--surface-raised);
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+}
+.button:hover {
+  border-color: var(--accent);
+}
+.button-primary {
+  border-color: var(--button);
+  background: var(--button);
+  color: var(--button-text);
+}
+.button-primary:hover {
+  border-color: var(--button-hover);
+  background: var(--button-hover);
+}
+.button-large {
+  padding: 0.9rem 1.6rem;
+  font-size: 1.1rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .button,
+  .card {
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      translate 150ms ease;
+  }
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.theme-switch {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--text);
+  background: none;
+  cursor: pointer;
+}
+.theme-switch[hidden] {
+  display: none;
+}
+.theme-switch:hover {
+  border-color: var(--accent);
+}
+
+/* The top of the home page */
+.hero-inner {
+  max-width: calc(var(--wide) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 3rem) var(--gutter) 0;
+}
+.hero h1 {
+  font-size: var(--h1-hero);
+  margin-bottom: 1.25rem;
+}
+.hero .actions {
+  margin: 2rem 0 0.75rem;
+}
+.hero-art > * {
+  display: block;
+}
+
+.hero-centred .hero-words {
+  max-width: 48rem;
+  margin: 0 auto;
+  text-align: center;
+}
+.hero-centred .actions {
+  justify-content: center;
+}
+.hero-centred .hero-art {
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+}
+.hero-centred .hero-art > * {
+  margin-inline: auto;
+}
+
+.hero-split .hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+.hero-split .hero-art > * {
+  width: 100%;
+}
+
+.hero-poster {
+  background: var(--band);
+  color: var(--band-text);
+}
+.hero-poster .lead {
+  color: var(--band-muted);
+}
+.hero-poster a:not(.button) {
+  color: var(--band-accent);
+}
+.hero-poster :focus-visible {
+  outline-color: var(--band-text);
+}
+.hero-poster .hero-inner {
+  padding-top: clamp(3rem, 9vw, 7rem);
+}
+.hero-poster .hero-words {
+  max-width: 52rem;
+}
+.hero-poster .hero-art {
+  margin-top: clamp(2rem, 6vw, 4rem);
+}
+.hero-poster .hero-art > * {
+  width: 100%;
+}
+
+.hero-editorial h1 {
+  font-size: clamp(2.9rem, 1rem + 8vw, 7.5rem);
+  line-height: 1;
+  margin-bottom: clamp(1.5rem, 4vw, 3rem);
+}
+.hero-editorial .hero-text {
+  max-width: 34rem;
+  margin-left: auto;
+}
+.hero-editorial .hero-art {
+  margin-top: clamp(2rem, 5vw, 4rem);
+}
+.hero-editorial .hero-art > * {
+  width: 100%;
+}
+
+/* Words beside a picture */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  margin-top: var(--section);
+}
+.split-reverse {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+.split-reverse .split-words {
+  order: 2;
+}
+.split-words h2 {
+  margin-top: 0;
+}
+.split-words > :last-child {
+  margin-bottom: 0;
+}
+.split-art > * {
+  display: block;
+  margin-inline: auto;
+}
+
+@media (max-width: 56rem) {
+  .hero-split .hero-inner,
+  .split,
+  .split-reverse {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .split-reverse .split-words {
+    order: 0;
+  }
+  .hero-split .hero-art > * {
+    max-width: 24rem;
+    margin-inline: auto;
+  }
+}
+
+/* Cards */
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+}
+.card {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  background: var(--surface);
+  color: var(--text);
+}
+.card-title {
+  margin: 0 0 0.5rem;
+  font-size: var(--h3);
+}
+.card p {
+  margin: 0;
+  color: var(--muted);
+}
+.card-link {
+  color: var(--text);
+  text-decoration: none;
+}
+/* The whole card follows the title's link. */
+.card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.card:has(.card-link:hover) {
+  border-color: var(--accent);
+}
+.card-link:hover {
+  color: var(--accent);
+}
+
+/* A note set apart, a quotation, a list of points */
+.callout {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(1.25rem, 4vw, 2rem);
+  background: var(--surface);
+}
+.callout > :first-child {
+  margin-top: 0;
+}
+.callout > :last-child {
+  margin-bottom: 0;
+}
+.quote {
+  margin: 0 0 1rem;
+  padding: 0.25rem 0 0.25rem 1.5rem;
+  border-left: 3px solid var(--accent);
+  font-size: var(--lead);
+}
+.quote footer {
+  color: var(--muted);
+  font-size: 1rem;
+}
+.checklist {
+  list-style: none;
+  padding: 0;
+}
+.checklist li {
+  position: relative;
+  padding-left: 1.75rem;
+  margin-bottom: 0.6rem;
+}
+.checklist li::before {
+  content: "✓" / "";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Pictures */
+.figure {
+  margin: 0;
+}
+.figure img,
+.figure video {
+  display: block;
+  border-radius: var(--radius);
+}
+.figure figcaption {
+  margin-top: 0.6rem;
+  color: var(--muted);
+  font-size: 0.92em;
+}
+
+/* The questions */
+.question {
+  border-bottom: 1px solid var(--line);
+}
+/* A long question keeps its own edge, beside the marker. */
+.question summary {
+  padding: 1rem 0 1rem 1.2em;
+  text-indent: -1.2em;
+}
+.question summary h2 {
+  text-indent: 0;
+}
+.question h2 {
+  display: inline;
+  font-size: var(--h3);
+}
+.question .prose {
+  padding: 0 0 0.5rem 1.1rem;
+}
+
+/* The posts */
+.posts {
+  list-style: none;
+  margin: 0 0 2rem;
+  padding: 0;
+}
+.post {
+  position: relative;
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: 0.25rem 1.5rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.post p {
+  margin: 0;
+  color: var(--muted);
+}
+.post-date {
+  font-size: 0.92em;
+}
+.post-title {
+  margin: 0 0 0.35rem;
+  font-size: var(--h3);
+}
+@media (max-width: 40rem) {
+  .post {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.article-end {
+  margin-top: 3rem;
+}
+
+/* The guide: a page and the list beside it */
+.guide-shell {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: 3rem;
+  align-items: start;
+}
+.guide-side {
+  position: sticky;
+  top: 1.5rem;
+  max-height: calc(100vh - 3rem);
+  overflow-y: auto;
+  font-size: 0.92em;
+}
+.guide-side ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.guide-list a {
+  display: block;
+  padding: 0.35rem 0.75rem;
+  border-left: 2px solid var(--line);
+  color: var(--muted);
+  text-decoration: none;
+}
+.guide-list a:hover {
+  color: var(--text);
+  border-left-color: var(--accent);
+}
+.guide-list a[aria-current="page"] {
+  color: var(--accent);
+  border-left-color: var(--accent);
+  font-weight: 600;
+}
+.guide-nav-title {
+  margin: 0 0 0.75rem;
+  font-weight: 600;
+}
+.guide-nav-title a {
+  color: var(--text);
+}
+.guide-nav-narrow {
+  display: none;
+}
+.guide-nav-narrow summary {
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.guide-nav-narrow nav {
+  padding: 0.75rem 0;
+}
+.guide {
+  max-width: var(--measure);
+  min-width: 0;
+}
+.contents {
+  margin: 1.5rem 0 2rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.contents h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  color: var(--muted);
+}
+.contents ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+.pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.pager a {
+  display: flex;
+  flex-direction: column;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+.pager a:hover {
+  border-color: var(--accent);
+}
+.pager span {
+  font-size: 0.87em;
+  font-weight: 400;
+}
+.pager-next {
+  grid-column: 2;
+  text-align: right;
+}
+@media (max-width: 56rem) {
+  .guide-shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  .guide-side {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+  .guide-nav-wide {
+    display: none;
+  }
+  .guide-nav-narrow {
+    display: block;
+  }
+}
+@media (max-width: 30rem) {
+  .card {
+    padding: 1rem;
+  }
+  .pager {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pager-next {
+    grid-column: 1;
+  }
+}

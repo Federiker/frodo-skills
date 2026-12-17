@@ -1,0 +1,34 @@
+---
+import { render } from "astro:content";
+
+import GuideLayout from "../../../layouts/GuideLayout.astro";
+import { localesOf, slugOf } from "../../../lib/entries";
+import { getGuides, type Guide } from "../../../lib/guides";
+import { localeParam } from "../../../lib/paths";
+import { type Locale, LOCALE_CODES } from "../../../strings";
+
+/** A page for each guide page, in each language it is written in, at /guide/<its file's name>/. */
+export async function getStaticPaths() {
+  const all = await Promise.all(LOCALE_CODES.map(async (locale) => ({ locale, guides: await getGuides(locale) })));
+  const ids = all.flatMap(({ guides }) => guides.map((guide) => guide.id));
+  return all.flatMap(({ locale, guides }) =>
+    guides.map((guide) => ({
+      params: { locale: localeParam(locale), slug: slugOf(guide.id) },
+      props: { locale, guide, locales: localesOf(ids, slugOf(guide.id), LOCALE_CODES) },
+    })),
+  );
+}
+
+interface Props {
+  locale: Locale;
+  guide: Guide;
+  locales: Locale[];
+}
+
+const { locale, guide, locales } = Astro.props;
+const { Content, headings } = await render(guide);
+---
+
+<GuideLayout locale={locale} guide={guide} headings={headings} locales={locales}>
+  <Content />
+</GuideLayout>

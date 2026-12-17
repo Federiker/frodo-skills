@@ -1,0 +1,8 @@
+---
+// What Markdown makes, in the site's own type.
+import { scrollable } from "../lib/prose";
+
+const html = scrollable(await Astro.slots.render("default"));
+---
+
+<div class="prose" set:html={html} />

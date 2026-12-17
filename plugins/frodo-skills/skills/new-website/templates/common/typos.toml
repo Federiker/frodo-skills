@@ -1,0 +1,39 @@
+# typos checks spelling in code, content and docs (see docs/development.md).
+# Every allowed word below says why it is allowed.
+
+[default]
+locale = "%%typosLocale%%"
+
+[default.extend-words]
+# Names other software fixes in US spelling: CSS's `color`, `center` and `behavior`, HTML's <dialog>,
+# String.normalize, GitHub's upload-artifact action, HTTP's Authorization header, npm's `license`,
+# schema.org's `Organization`, axe and its `analyze()`.
+color = "color"
+colors = "colors"
+center = "center"
+behavior = "behavior"
+dialog = "dialog"
+serialize = "serialize"
+normalize = "normalize"
+artifact = "artifact"
+authorization = "authorization"
+license = "license"
+organization = "organization"
+@@if analytics
+# Playwright's route.fulfill().
+fulfill = "fulfill"
+@@end
+analyze = "analyze"
+axe = "axe"
+@@if pm2
+# PowerShell's -PassThru (scripts/pm2.ts).
+thru = "thru"
+@@end
+
+[files]
+@@if foreign
+# typos knows English only: the site's own text is left out.
+extend-exclude = ["*.lock", "*.svg", "src/strings/%%locale%%/**", "src/content/**/%%locale%%/**"]
+@@else
+extend-exclude = ["*.lock", "*.svg"]
+@@end

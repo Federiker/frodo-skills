@@ -1,0 +1,49 @@
+{
+  "name": "%%name%%",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "packageManager": "bun@%%v.bun%%",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "typecheck": "astro check",
+@@if pm2
+    "dev:start": "bun scripts/pm2.ts start ecosystem.config.cjs",
+    "dev:stop": "bun scripts/pm2.ts delete ecosystem.config.cjs",
+    "dev:restart": "bun scripts/pm2.ts restart ecosystem.config.cjs",
+    "dev:status": "bun scripts/pm2.ts list",
+    "dev:logs": "bun scripts/pm2.ts logs --lines 100",
+@@end
+  },
+  "dependencies": {
+    %%fontDependencies%%
+@@if react
+    "@astrojs/react": "%%v.astroReact%%",
+@@end
+@@if blog
+    "@astrojs/rss": "%%v.astroRss%%",
+@@end
+    "@astrojs/sitemap": "%%v.astroSitemap%%",
+    "astro": "%%v.astro%%",
+@@if react
+    "react": "%%v.react%%",
+    "react-dom": "%%v.react%%",
+@@end
+  },
+  "devDependencies": {
+    "@astrojs/check": "%%v.astroCheck%%",
+    "@axe-core/playwright": "%%v.axePlaywright%%",
+    "@biomejs/biome": "%%v.biome%%",
+    "@playwright/test": "%%v.playwright%%",
+    "@types/bun": "%%v.typesBun%%",
+@@if react
+    "@types/react": "%%v.typesReact%%",
+    "@types/react-dom": "%%v.typesReactDom%%",
+@@end
+    "@vitest/coverage-v8": "%%v.vitestCoverage%%",
+    "knip": "%%v.knip%%",
+    "typescript": "%%v.typescript%%",
+    "vitest": "%%v.vitest%%",
+  },
+}

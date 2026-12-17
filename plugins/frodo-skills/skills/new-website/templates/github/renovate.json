@@ -1,0 +1,40 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Weekly, grouped dependency updates (owner decision, %%date%%).",
+  "extends": ["config:recommended"],
+  "schedule": ["before 6am on monday"],
+  "minimumReleaseAge": "7 days",
+  "commitMessagePrefix": "[deps]",
+  "commitMessageLowerCase": "never",
+  "labels": ["dependencies"],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 6am on the first day of the month"]
+  },
+  "packageRules": [
+    {
+      "groupName": "Astro",
+      "matchPackageNames": ["astro", "@astrojs/**"]
+    },
+    {
+      "groupName": "Fonts",
+      "matchPackageNames": ["@fontsource/**", "@fontsource-variable/**"]
+    },
+    {
+      "groupName": "Tests",
+      "matchPackageNames": ["vitest", "@vitest/**", "@playwright/test", "@axe-core/playwright"]
+    },
+    {
+      "groupName": "Linting and formatting",
+      "matchPackageNames": ["@biomejs/biome", "knip", "typescript"]
+    },
+    {
+      "groupName": "Developer tools (mise)",
+      "matchManagers": ["mise"]
+    },
+    {
+      "groupName": "GitHub Actions",
+      "matchManagers": ["github-actions"]
+    }
+  ]
+}

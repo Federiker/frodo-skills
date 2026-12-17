@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(mise run:*)",
+      "Bash(mise tasks:*)",
+      "Bash(bun run:*)",
+      "Bash(bun install)",
+      "Bash(bun scripts/:*)",
+      "Bash(bun x astro check:*)",
+      "Bash(bun x biome:*)",
+      "Bash(bun x vitest:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)"
+    ],
+    "deny": ["Read(./.env)", "Bash(mise run deploy:*)", "Bash(pm2 kill:*)"]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|MultiEdit|Write",
+        "hooks": [{ "type": "command", "command": "bun \"$CLAUDE_PROJECT_DIR/scripts/claude-format.ts\"" }]
+      }
+    ]
+  }
+}

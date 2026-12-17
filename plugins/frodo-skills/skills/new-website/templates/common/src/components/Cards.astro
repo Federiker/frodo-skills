@@ -1,0 +1,25 @@
+---
+export interface CardItem {
+  title: string;
+  text: string;
+  href?: string;
+}
+
+interface Props {
+  items: CardItem[];
+  /** The cards' headings: h3 under a section's h2, h2 where the page has none. */
+  level?: 2 | 3;
+}
+
+const { items, level = 3 } = Astro.props;
+const Heading = level === 2 ? "h2" : "h3";
+---
+
+<ul class="cards">
+  {items.map((item) => (
+    <li class="card">
+      <Heading class="card-title">{item.href ? <a class="card-link" href={item.href}>{item.title}</a> : item.title}</Heading>
+      <p>{item.text}</p>
+    </li>
+  ))}
+</ul>

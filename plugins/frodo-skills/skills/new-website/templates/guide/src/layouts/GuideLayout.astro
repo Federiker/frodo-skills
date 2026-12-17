@@ -1,0 +1,74 @@
+---
+import type { MarkdownHeading } from "astro";
+
+import Prose from "../components/Prose.astro";
+import { getGuides, type Guide, guidePath } from "../lib/guides";
+import { href } from "../lib/paths";
+import { type Locale, translator } from "../strings";
+import Layout from "./Layout.astro";
+
+interface Props {
+  locale: Locale;
+  guide: Guide;
+  /** Its headings, from rendering it: the second-level ones make "On this page". */
+  headings: MarkdownHeading[];
+  locales: Locale[];
+}
+
+const { locale, guide, headings, locales } = Astro.props;
+const t = translator(locale);
+const guides = await getGuides(locale);
+const index = guides.findIndex((each) => each.id === guide.id);
+const previous = index > 0 ? guides[index - 1] : undefined;
+const next = guides[index + 1];
+const sections = headings.filter((heading) => heading.depth === 2);
+const current = (each: Guide) => (each.id === guide.id ? "page" : undefined);
+---
+
+<Layout locale={locale} path={guidePath(guide)} title={guide.data.title} description={guide.data.description} locales={locales}>
+  <div class="wide guide-shell">
+    <aside class="guide-side">
+      <nav class="guide-nav-wide" aria-label={t("guide.navigation")}>
+        <p class="guide-nav-title"><a href={href(locale, "/guide/")}>{t("guide.all")}</a></p>
+        <ol class="guide-list">
+          {guides.map((each) => (
+            <li><a href={href(locale, guidePath(each))} aria-current={current(each)}>{each.data.title}</a></li>
+          ))}
+        </ol>
+      </nav>
+      <details class="guide-nav-narrow">
+        <summary>{t("guide.all")}</summary>
+        <nav aria-label={t("guide.navigation")}>
+          <ol class="guide-list">
+            {guides.map((each) => (
+              <li><a href={href(locale, guidePath(each))} aria-current={current(each)}>{each.data.title}</a></li>
+            ))}
+          </ol>
+        </nav>
+      </details>
+    </aside>
+    <article class="guide">
+      <h1>{guide.data.title}</h1>
+      <p class="lead">{guide.data.description}</p>
+      {sections.length > 1 && (
+        <nav class="contents" aria-labelledby="on-this-page">
+          <h2 id="on-this-page">{t("guide.onThisPage")}</h2>
+          <ul>
+            {sections.map((section) => <li><a href={`#${section.slug}`}>{section.text}</a></li>)}
+          </ul>
+        </nav>
+      )}
+      <Prose><slot /></Prose>
+      {(previous || next) && (
+        <nav class="pager" aria-label={t("guide.pageNavigation")}>
+          {previous && (
+            <a href={href(locale, guidePath(previous))} rel="prev"><span class="muted">{t("guide.previous")}</span>{previous.data.title}</a>
+          )}
+          {next && (
+            <a class="pager-next" href={href(locale, guidePath(next))} rel="next"><span class="muted">{t("guide.next")}</span>{next.data.title}</a>
+          )}
+        </nav>
+      )}
+    </article>
+  </div>
+</Layout>

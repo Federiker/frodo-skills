@@ -1,0 +1,50 @@
+name: Checks
+
+# Pushes to main and every pull request. Security advisories run weekly in advisories.yml, so a new
+# advisory never fails an unrelated push.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch or pull request cancels its older run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+@@if lfs
+        with:
+          lfs: true
+@@end
+      # Bun and the tools pinned in mise.toml; `mise run ci` runs these steps locally.
+      - uses: jdx/mise-action@v5
+      - uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: |
+            bun-${{ runner.os }}-
+      - run: bun install --frozen-lockfile
+      # The local settings (.env.example has no secrets).
+      - run: cp .env.example .env
+      # Quick checks first.
+      - run: mise run check
+      - run: mise run spell
+      - run: mise run links
+      - run: mise run knip
+      # The tests, with coverage at 80% or more, then the site itself.
+      - run: mise run coverage
+      - run: mise run build
+      - run: mise run site:check
+      - run: mise run e2e:browser -- --with-deps
+      - run: mise run test:e2e

@@ -1,0 +1,46 @@
+---
+import PageHeader from "../../components/PageHeader.astro";
+import { pictureCredits } from "../../data/credits";
+import { FONTS } from "../../fonts";
+import Layout from "../../layouts/Layout.astro";
+import { localePaths } from "../../lib/paths";
+import { type Locale, translator } from "../../strings";
+
+export const getStaticPaths = localePaths;
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = translator(locale);
+---
+
+<Layout locale={locale} path="/credits/" title={t("credits.title")} description={t("credits.description")}>
+  <div class="page">
+    <PageHeader title={t("credits.title")} lead={t("credits.lead")} />
+    <h2>{t("credits.fontsTitle")}</h2>
+    <p>{t("credits.fontsText")}</p>
+    <ul>
+      {FONTS.map((font) => (
+        <li>
+          <a href={`https://www.npmjs.com/package/${font.package}`} rel="external">
+            {t("credits.fontLine", { family: font.family.replace(/ Variable$/, ""), licence: font.licence })}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <h2>{t("credits.picturesTitle")}</h2>
+    <p>{t("credits.picturesOwn")}</p>
+    {pictureCredits.length > 0 && (
+      <ul>
+        {pictureCredits.map((credit) => (
+          <li>
+            <a href={credit.licenceUrl} rel="external license">{t("credits.pictureLine", { ...credit })}</a>
+            <a href={credit.source} rel="external">{t("credits.pictureSource")}</a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</Layout>

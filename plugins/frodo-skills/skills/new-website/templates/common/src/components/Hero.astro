@@ -1,0 +1,29 @@
+---
+interface Props {
+  title: string;
+  lead: string;
+  /**
+   * How the top of the home page is laid out:
+   * `centred`, the words in the middle and the art under them; `split`, the words beside the art; `poster`, a
+   * coloured field as wide as the window with the art at its foot; `editorial`, a large title across the page, the
+   * lead and the art in columns under it.
+   */
+  layout?: "centred" | "split" | "poster" | "editorial";
+}
+
+const { title, lead, layout = "centred" } = Astro.props;
+---
+
+<section class:list={["hero", `hero-${layout}`]}>
+  <div class="hero-inner">
+    <div class="hero-words">
+      <h1>{title}</h1>
+      <div class="hero-text">
+        <p class="lead">{lead}</p>
+        {Astro.slots.has("actions") && <div class="actions"><slot name="actions" /></div>}
+        <slot name="note" />
+      </div>
+    </div>
+    {Astro.slots.has("art") && <div class="hero-art"><slot name="art" /></div>}
+  </div>
+</section>

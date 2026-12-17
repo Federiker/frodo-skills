@@ -1,0 +1,27 @@
+---
+interface Props {
+  title?: string;
+  lead?: string;
+  id?: string;
+  /** `page` is a reading column, `wide` as wide as the header. */
+  width?: "page" | "wide";
+  /** `band` is a strong field of colour across the window, `soft` a quiet one. */
+  tone?: "plain" | "soft" | "band";
+  /** Title and lead in the middle rather than at the left. */
+  centred?: boolean;
+}
+
+const { title, lead, id, width = "wide", tone = "plain", centred = false } = Astro.props;
+---
+
+<section class:list={["section", `section-${tone}`]} id={id}>
+  <div class={width}>
+    {title && (
+      <div class:list={["section-intro", { centred }]}>
+        <h2>{title}</h2>
+        {lead && <p class="lead">{lead}</p>}
+      </div>
+    )}
+    <slot />
+  </div>
+</section>

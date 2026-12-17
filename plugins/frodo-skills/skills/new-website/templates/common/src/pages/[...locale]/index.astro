@@ -1,0 +1,47 @@
+---
+import Hero from "../../components/Hero.astro";
+import Cards from "../../components/Cards.astro";
+import MarginFigure from "../../components/MarginFigure.astro";
+import Section from "../../components/Section.astro";
+import Split from "../../components/Split.astro";
+import Mark from "../../art/mark.svg";
+import Layout from "../../layouts/Layout.astro";
+import { localePaths } from "../../lib/paths";
+import { type Locale, translator } from "../../strings";
+
+export const getStaticPaths = localePaths;
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = translator(locale);
+// scaffold: fill in (the home page's own sections, in place of these)
+---
+
+<Layout locale={locale} path="/" description={t("home.description")}>
+  <Hero title={t("home.title")} lead={t("home.lead")} layout="split">
+    <Mark slot="art" width={320} height={320} aria-hidden="true" />
+  </Hero>
+  <Split title={t("home.firstTitle")}>
+    <p>{t("home.firstText")}</p>
+    <Mark slot="art" width={240} height={240} aria-hidden="true" />
+  </Split>
+  <Split title={t("home.secondTitle")} reverse>
+    <p>{t("home.secondText")}</p>
+    <Mark slot="art" width={240} height={240} aria-hidden="true" />
+  </Split>
+  <Section title={t("home.cardsTitle")} tone="soft">
+    <Cards
+      items={[
+        { title: t("home.cardOneTitle"), text: t("home.cardOneText") },
+        { title: t("home.cardTwoTitle"), text: t("home.cardTwoText") },
+        { title: t("home.cardThreeTitle"), text: t("home.cardThreeText") },
+      ]}
+    />
+  </Section>
+  <Section title={t("home.endTitle")} lead={t("home.endText")} width="page" centred>
+    <MarginFigure side="left"><Mark width={240} height={240} /></MarginFigure>
+  </Section>
+</Layout>

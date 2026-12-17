@@ -1,0 +1,51 @@
+---
+import { href } from "../lib/paths";
+import { HEADER_ACTION, NAVIGATION } from "../site";
+import { type Locale, translator } from "../strings";
+import Brand from "./Brand.astro";
+import Languages, { type Translation } from "./Languages.astro";
+@@if themeswitch
+import ThemeSwitch from "./ThemeSwitch.astro";
+@@end
+
+interface Props {
+  locale: Locale;
+  path: string;
+  translations: Translation[];
+}
+
+const { locale, path, translations } = Astro.props;
+const t = translator(locale);
+const current = (to: string) => (path.startsWith(to) ? "page" : undefined);
+---
+
+<header class="site-header">
+  <Brand locale={locale} />
+  <nav class="nav-wide" aria-label={t("common.mainNavigation")}>
+    <ul>
+      {NAVIGATION.map((link) => (
+        <li><a href={href(locale, link.path)} aria-current={current(link.path)}>{t(link.label)}</a></li>
+      ))}
+    </ul>
+    <Languages locale={locale} translations={translations} />
+@@if themeswitch
+    <ThemeSwitch locale={locale} />
+@@end
+    {HEADER_ACTION && <a class="button button-primary" href={href(locale, HEADER_ACTION.path)}>{t(HEADER_ACTION.label)}</a>}
+  </nav>
+  <details class="nav-narrow">
+    <summary>{t("common.menu")}</summary>
+    <nav aria-label={t("common.mainNavigation")}>
+      <ul>
+        {NAVIGATION.map((link) => (
+          <li><a href={href(locale, link.path)} aria-current={current(link.path)}>{t(link.label)}</a></li>
+        ))}
+      </ul>
+      <Languages locale={locale} translations={translations} />
+@@if themeswitch
+      <ThemeSwitch locale={locale} />
+@@end
+      {HEADER_ACTION && <a class="button button-primary" href={href(locale, HEADER_ACTION.path)}>{t(HEADER_ACTION.label)}</a>}
+    </nav>
+  </details>
+</header>

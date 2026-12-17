@@ -1,0 +1,15 @@
+{
+  "title": "Privacy",
+  "description": "Che cosa registra questo sito di chi lo visita, e che cosa no.",
+  "lead": "Questo sito è fatto di semplici pagine. Ecco che cosa succede quando le leggi.",
+  "siteTitle": "Che cosa fa il sito",
+  "cookies": "Non usa cookie.",
+@@if analytics
+  "analytics": "Conta le visite, senza cookie e senza seguirti da un sito all’altro. scaffold: fill in",
+@@else
+  "analytics": "Non ha statistiche, pubblicità o altro che ti segua.",
+@@end
+  "resources": "I caratteri, le immagini e gli stili vengono solo da questo sito: leggere una pagina non lo fa sapere a nessun altro.",
+  "hostTitle": "Che cosa fa chi ospita il sito",
+  "hostText": "Come ogni server web, quello che ospita queste pagine può registrare l’indirizzo da cui arriva ogni richiesta, l’ora e la pagina richiesta, per far funzionare il servizio e tenerlo sicuro."
+}

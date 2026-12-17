@@ -1,0 +1,15 @@
+{
+  "title": "Privacy",
+  "description": "What this site records about its visitors, and what it does not.",
+  "lead": "This site is a set of plain pages. Here is what happens when you read them.",
+  "siteTitle": "What the site does",
+  "cookies": "It sets no cookies.",
+@@if analytics
+  "analytics": "It counts visits, without cookies and without following you from site to site. scaffold: fill in",
+@@else
+  "analytics": "It has no analytics, no advertising and nothing that follows you.",
+@@end
+  "resources": "Its fonts, pictures and styles come from this site alone, so reading a page tells no one else that you did.",
+  "hostTitle": "What the host does",
+  "hostText": "Like any web server, the one these pages are kept on may record the address of each request, the time and the page asked for, to run the service and keep it safe."
+}

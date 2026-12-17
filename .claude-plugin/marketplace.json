@@ -5,7 +5,7 @@
     {
       "name": "frodo-skills",
       "source": "./plugins/frodo-skills",
-      "description": "Skills for Claude Code: scaffolding new Bun, Rust, Tauri and egui projects."
+      "description": "Skills for Claude Code: scaffolding new Bun, Rust, Tauri and egui projects, and static websites."
     }
   ]
 }

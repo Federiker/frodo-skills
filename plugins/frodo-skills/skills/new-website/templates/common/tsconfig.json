@@ -1,0 +1,16 @@
+{
+  // `astro check` (`mise run typecheck`) checks the .astro files and the TypeScript together.
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+@@if react
+    "jsx": "react-jsx",
+@@end
+    "types": ["bun"],
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "verbatimModuleSyntax": true
+  },
+  "include": [".astro/types.d.ts", "src/**/*", "tests/**/*", "scripts/**/*", "*.config.ts"],
+  "exclude": ["dist", "tmp"]
+}

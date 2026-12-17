@@ -1,0 +1,29 @@
+---
+// The page in the site's other languages; nothing when there is only one.
+import { type Locale, translator } from "../strings";
+
+export interface Translation {
+  locale: Locale;
+  name: string;
+  href: string;
+  isDefault: boolean;
+}
+
+interface Props {
+  locale: Locale;
+  translations: Translation[];
+}
+
+const { locale, translations } = Astro.props;
+const t = translator(locale);
+---
+
+{translations.length > 1 && (
+  <ul class="languages" aria-label={t("common.languages")}>
+    {translations.map((each) => (
+      <li>
+        <a href={each.href} lang={each.locale} hreflang={each.locale} aria-current={each.locale === locale ? "true" : undefined}>{each.name}</a>
+      </li>
+    ))}
+  </ul>
+)}

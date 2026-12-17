@@ -1,0 +1,7 @@
+---
+// Counts visits, in the built site only. The script's host is allowed by the content security policy in astro.config.ts.
+const script = "%%analyticsScript%%";
+const attributes = %%analyticsAttributes%%;
+---
+
+{import.meta.env.PROD && <script is:inline defer src={script} {...attributes}></script>}

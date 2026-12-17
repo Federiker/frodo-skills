@@ -1,0 +1,17 @@
+---
+// Words beside a picture; the next one reversed, so a run of them swings down the page.
+interface Props {
+  title: string;
+  reverse?: boolean;
+}
+
+const { title, reverse = false } = Astro.props;
+---
+
+<section class:list={["wide split", { "split-reverse": reverse }]}>
+  <div class="split-words">
+    <h2>{title}</h2>
+    <slot />
+  </div>
+  <div class="split-art"><slot name="art" /></div>
+</section>

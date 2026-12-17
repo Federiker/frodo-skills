@@ -1,0 +1,34 @@
+{
+  "siteName": "%%title%%",
+  "tagline": "scaffold: fill in",
+  "description": "%%description%%",
+  "pageTitle": "{page} · %%title%%",
+  "skipToContent": "Skip to the content",
+  "home": "%%title%%, home",
+  "mainNavigation": "Main",
+  "footerNavigation": "More",
+  "languages": "Languages",
+  "menu": "Menu",
+@@if about
+  "about": "About",
+@@end
+@@if blog
+  "blog": "Blog",
+@@end
+@@if guide
+  "guide": "Guide",
+@@end
+@@if faq
+  "faq": "Questions",
+@@end
+@@if contact
+  "contact": "Contact",
+@@end
+@@if themeswitch
+  "themeToLight": "Switch to the light look",
+  "themeToDark": "Switch to the dark look",
+@@end
+  "privacy": "Privacy",
+  "credits": "Credits",
+  "copyright": "© {year} %%copyright%%"
+}

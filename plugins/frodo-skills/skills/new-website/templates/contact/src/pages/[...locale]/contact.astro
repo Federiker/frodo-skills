@@ -1,0 +1,28 @@
+---
+import Button from "../../components/Button.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import Layout from "../../layouts/Layout.astro";
+import { localePaths } from "../../lib/paths";
+import { CONTACT_EMAIL } from "../../site";
+import { type Locale, translator } from "../../strings";
+
+export const getStaticPaths = localePaths;
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = translator(locale);
+---
+
+<Layout locale={locale} path="/contact/" title={t("contact.title")} description={t("contact.description")}>
+  <div class="page">
+    <PageHeader title={t("contact.title")} lead={t("contact.lead")} />
+    {CONTACT_EMAIL ? (
+      <p class="actions"><Button href={`mailto:${CONTACT_EMAIL}`} primary large>{t("contact.write", { email: CONTACT_EMAIL })}</Button></p>
+    ) : (
+      <p class="callout">{t("contact.none")}</p>
+    )}
+  </div>
+</Layout>

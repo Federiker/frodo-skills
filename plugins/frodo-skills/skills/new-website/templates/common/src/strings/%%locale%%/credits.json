@@ -1,0 +1,12 @@
+{
+  "title": "Credits",
+  "description": "The fonts and pictures this site uses, who made them and their licences.",
+  "lead": "The work of others this site is made with, and the terms they share it on.",
+  "fontsTitle": "Fonts",
+  "fontsText": "Served from this site, under their own licences.",
+  "fontLine": "{family}, licence {licence}",
+  "picturesTitle": "Pictures",
+  "picturesOwn": "The drawings were made for this site.",
+  "pictureLine": "{title}, {author}. Licence: {licence}.",
+  "pictureSource": "Source"
+}

@@ -1,0 +1,274 @@
+.page {
+  max-width: calc(var(--measure) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.wide {
+  max-width: calc(var(--wide) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+main {
+  /* The margin figures are placed against main's sides and clipped by it: no sideways scroll, nothing over the footer. */
+  position: relative;
+  overflow: clip;
+  flex: 1;
+  width: 100%;
+  padding: clamp(1.5rem, 4vw, 3rem) 0 var(--section);
+}
+/* A coloured field at the foot of the page meets the footer. */
+main:has(> .section-band:last-child, > .section-soft:last-child) {
+  padding-bottom: 0;
+}
+main:has(> .hero-poster:first-child) {
+  padding-top: 0;
+}
+
+/* Header */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  width: 100%;
+  max-width: calc(var(--wide) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 1.25rem var(--gutter);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--text);
+  font-family: var(--display);
+  font-size: 1.3rem;
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  line-height: 1.1;
+  text-decoration: none;
+}
+.brand-mark {
+  flex: none;
+  color: var(--accent);
+}
+.site-header ul,
+.site-footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.site-header nav a:not(.button),
+.site-footer a {
+  color: var(--text);
+  text-decoration: none;
+}
+.site-header nav a:not(.button):hover,
+.site-footer a:hover,
+.site-header nav a[aria-current],
+.site-footer a[aria-current] {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.nav-wide {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+.nav-wide ul {
+  display: flex;
+  gap: 1.6rem;
+}
+.site-header .languages {
+  font-size: 0.92em;
+}
+.nav-wide .languages {
+  gap: 0.75rem;
+}
+
+.nav-narrow {
+  display: none;
+  position: relative;
+}
+.nav-narrow summary {
+  list-style: none;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.nav-narrow summary::-webkit-details-marker {
+  display: none;
+}
+.nav-narrow summary::after {
+  content: " ▾" / "";
+}
+.nav-narrow[open] summary::after {
+  content: " ▴" / "";
+}
+.nav-narrow nav {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.5rem);
+  z-index: 5;
+  width: min(17rem, calc(100vw - 2 * var(--gutter)));
+  padding: 0.75rem 1.25rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.nav-narrow li a {
+  display: block;
+  padding: 0.5rem 0;
+}
+.nav-narrow .languages {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--line);
+}
+.nav-narrow .theme-switch {
+  margin-top: 0.75rem;
+}
+.nav-narrow .button {
+  margin-top: 0.75rem;
+  width: 100%;
+  text-align: center;
+}
+
+@media (max-width: 56rem) {
+  .nav-wide {
+    display: none;
+  }
+  .nav-narrow {
+    display: block;
+  }
+}
+
+/* Footer */
+.site-footer {
+  /* As wide as the header's content, so the rule above it lines up with the mark. */
+  width: calc(100% - 2 * var(--gutter));
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.92em;
+}
+.site-footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  margin-bottom: 1rem;
+}
+.site-footer p:last-child {
+  margin: 0;
+}
+
+/* Sections */
+.section {
+  padding-top: var(--section);
+}
+.section-soft,
+.section-band {
+  margin-top: var(--section);
+  padding: var(--section) 0;
+}
+.section-soft {
+  background: var(--surface-raised);
+}
+.section-band {
+  background: var(--band);
+  color: var(--band-text);
+}
+.section-band .lead,
+.section-band .muted {
+  color: var(--band-muted);
+}
+.section-band a:not(.button) {
+  color: var(--band-accent);
+}
+.section-band :focus-visible {
+  outline-color: var(--band-text);
+}
+.section-intro {
+  max-width: var(--measure);
+  margin: 0 0 2rem;
+}
+.section-intro.centred {
+  margin-inline: auto;
+}
+.section-intro h2 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+.page-header {
+  margin-bottom: 2rem;
+}
+
+/* A faint drawing in the margin (MarginFigure.astro). */
+.margin-figure {
+  display: none;
+  position: absolute;
+  z-index: -1;
+  width: min(var(--figure-size), (100vw - var(--figure-beside)) / 2 - 3rem);
+  color: var(--text);
+  opacity: var(--margin-opacity);
+  pointer-events: none;
+  user-select: none;
+}
+.margin-figure > * {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.margin-left {
+  left: 1.5rem;
+}
+.margin-right {
+  right: 1.5rem;
+}
+.margin-flip {
+  transform: scaleX(-1);
+}
+.margin-small {
+  --figure-size: 12rem;
+}
+.margin-medium {
+  --figure-size: 16rem;
+}
+.margin-large {
+  --figure-size: 22rem;
+}
+.margin-beside-page {
+  --figure-beside: var(--measure);
+}
+.margin-beside-wide {
+  --figure-beside: var(--wide);
+}
+/* Only where the margins have room; below that the text has the page to itself. */
+@media (min-width: 72rem) {
+  .margin-beside-page {
+    display: block;
+  }
+}
+@media (min-width: 96rem) {
+  .margin-beside-wide {
+    display: block;
+  }
+}
+@media print, (forced-colors: active) {
+  .margin-figure {
+    display: none;
+  }
+}
+@media print {
+  .site-header nav,
+  .nav-narrow,
+  .site-footer nav,
+  .skip {
+    display: none;
+  }
+}

@@ -1,0 +1,27 @@
+---
+import { href } from "../lib/paths";
+import { type Post, postPath } from "../lib/posts";
+import { formatDate, type Locale } from "../strings";
+
+interface Props {
+  posts: Post[];
+  locale: Locale;
+  /** The titles' headings: h2 on the posts' own page, h3 under a section's title. */
+  level?: 2 | 3;
+}
+
+const { posts, locale, level = 2 } = Astro.props;
+const Heading = level === 2 ? "h2" : "h3";
+---
+
+<ul class="posts">
+  {posts.map((post) => (
+    <li class="post">
+      <p class="post-date"><time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date, locale)}</time></p>
+      <div>
+        <Heading class="post-title"><a class="card-link" href={href(locale, postPath(post))}>{post.data.title}</a></Heading>
+        <p>{post.data.description}</p>
+      </div>
+    </li>
+  ))}
+</ul>

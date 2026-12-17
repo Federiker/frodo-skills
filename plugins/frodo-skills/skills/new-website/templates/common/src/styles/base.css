@@ -1,0 +1,130 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--text-font);
+  font-size: var(--text-size);
+  line-height: var(--leading);
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 20% 0%, var(--glow) 0%, var(--background) 55%) no-repeat,
+    var(--background);
+  font-synthesis-weight: none;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: var(--display-weight);
+  line-height: var(--display-leading);
+  letter-spacing: var(--display-tracking);
+  text-wrap: balance;
+}
+h1 {
+  font-size: var(--h1);
+  margin: 0 0 1rem;
+}
+h2 {
+  font-size: var(--h2);
+  margin: 2.75rem 0 0.75rem;
+}
+h3 {
+  font-size: var(--h3);
+  margin: 1.75rem 0 0.5rem;
+}
+
+p {
+  margin: 0 0 1rem;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.92em;
+}
+
+summary {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+main:focus {
+  outline: none;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.lead {
+  font-size: var(--lead);
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.muted {
+  color: var(--muted);
+}
+.centred {
+  text-align: center;
+}
+
+/* Out of sight until focused. */
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -10rem;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius);
+  background: var(--button);
+  color: var(--button-text);
+}
+.skip:focus {
+  top: 1rem;
+}
+
+/* Movement only for visitors who have not asked for less. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  @view-transition {
+    navigation: auto;
+  }
+}

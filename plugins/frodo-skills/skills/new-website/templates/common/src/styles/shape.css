@@ -1,0 +1,27 @@
+/* Everything measurable but colour: the fonts' use, the sizes, the spaces, the corners. */
+:root {
+  --text-font: var(--font-body);
+  --display: var(--font-display, var(--text-font));
+  --mono: var(--font-mono, ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace);
+
+  --text-size: 1.0625rem;
+  --leading: 1.65;
+  --display-weight: 600;
+  --display-tracking: -0.015em;
+  --display-leading: 1.12;
+  --h1: clamp(2.25rem, 1.5rem + 3.2vw, 3.75rem);
+  --h1-hero: clamp(2.6rem, 1.4rem + 5vw, 5rem);
+  --h2: clamp(1.5rem, 1.2rem + 1.4vw, 2.15rem);
+  --h3: 1.2rem;
+  --lead: clamp(1.125rem, 1rem + 0.6vw, 1.35rem);
+
+  --radius: 12px;
+  --radius-large: 18px;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --measure: 44rem;
+  --wide: 74rem;
+  --section: clamp(4rem, 9vw, 7.5rem);
+
+  --margin-opacity: 0.15;
+  --shadow: 0 24px 64px light-dark(rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.4));
+}
