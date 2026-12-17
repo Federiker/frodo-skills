@@ -19,7 +19,7 @@ claude plugin install frodo-skills@frodo-skills
 ```
 
 Or, inside Claude Code: `/plugin marketplace add Federiker/frodo-skills`, then
-`/plugin install frodo-skills@frodo-skills`. Use the skill as
+`/plugin install frodo-skills@frodo-skills`. Use the skills as
 `/frodo-skills:new-project <what the project is>` and
 `/frodo-skills:new-website <what the site is about>`, or just ask Claude to
 start a new project or website.
@@ -33,5 +33,6 @@ the plugin in `/plugin` (or turn on auto-update for this marketplace there).
 .claude-plugin/marketplace.json        the marketplace
 plugins/frodo-skills/
   .claude-plugin/plugin.json           the plugin
-  skills/new-project/                  the skill: SKILL.md, questions, templates, scripts
+  skills/new-project/                  a skill: SKILL.md, questions, templates, scripts
+  skills/new-website/                  another, the same way
 ```
