@@ -110,7 +110,7 @@ bun "<this skill's folder>/scripts/render.ts" . tmp/scaffold.json
     "license": "UNLICENSED",
     "english": "UK",
     "typosLocale": "en-gb",
-    "identifier": "com.frodo.quilldesk"
+    "identifier": "com.example.quill-desk"
   }
 }
 ```

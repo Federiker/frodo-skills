@@ -87,9 +87,15 @@ for real services.
 12. For a web interface or Tauri, **Playwright end-to-end tests** (flag `e2e`):
    a smoke test that the interface opens. Recommend yes. (egui needs none: its
    interface tests run with egui_kittest in `mise run rust:test`.)
-13. For Tauri and egui, the **identifier** (`identifier`): offer
-    `com.frodo.<name without dashes>` first. For egui it also names the
-    settings' folder (`%APPDATA%\<identifier>`).
+13. For Tauri and egui, the **identifier** (`identifier`): a reverse domain
+    name and the project's name, `<prefix>.<name>`, such as
+    `com.example.quill-desk`. Ask for the prefix (the owner's domain,
+    reversed): offer first the one the owner's other projects use (look at
+    `identifier` in their sibling folders' `tauri.conf.json` or
+    `crates/app/Cargo.toml`), then `com.<their handle>`, and say that it is
+    hard to change once the app is installed: it names the folders of its
+    settings and data (`%APPDATA%\<identifier>`, `%LOCALAPPDATA%\<identifier>`)
+    and the installed app. Letters, digits, dots and dashes only.
 14. **Coverage** (`coverage`): 80% unless the owner asks for another; ask only
     then, offering a number (70 when they say "relax it a little").
 
@@ -173,7 +179,7 @@ for real services.
 | `license` | `UNLICENSED` | always |
 | `english` | `UK` | always |
 | `typosLocale` | `en-gb` | always |
-| `identifier` | `com.frodo.quilldesk` | Tauri and egui |
+| `identifier` | `com.example.quill-desk` | Tauri and egui |
 | `coverage` | `80` | optional: the tests' threshold in percent, on every measure (80) |
 | `intro`, `layout`, `decisions` | Markdown | optional: left as `<!-- scaffold: fill in -->` to write after rendering |
 | `htmlLang` | `en-GB` | optional: from `english` |
