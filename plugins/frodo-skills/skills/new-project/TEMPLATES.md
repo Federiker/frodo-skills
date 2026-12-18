@@ -48,6 +48,8 @@ any service (`postgres`, `maildev`, `fakecloud`, `oauth`, `mockoon`, `dodo`,
 - **Paths:** a segment starting with `dot-` becomes a dotfile (`dot-gitignore`
   → `.gitignore`, `dot-claude/` → `.claude/`), so the templates never act as
   this machine's own config, Git ignore rules or Claude skills.
+- **`.tmpl`:** a trailing `.tmpl` is dropped (`SKILL.md.tmpl` → `SKILL.md`):
+  a skill may hold only one `SKILL.md`, or claude.ai refuses the plugin.
 - **Variables:** `%%name%%` in files and paths; `%%v.bun%%` is
   `versions.json`'s `bun`. An unknown one stops the render. Binary files
   (fonts, pictures: `BINARY` in `scripts/render.ts`) are copied as they are,

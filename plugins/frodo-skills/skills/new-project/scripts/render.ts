@@ -9,8 +9,9 @@
 // Templates live in ../templates/<layer>/; a layer is copied when its condition holds (LAYERS
 // below), later layers replacing earlier files at the same path. In paths, a segment starting
 // with `dot-` becomes a dotfile (`dot-gitignore` → `.gitignore`), so the templates never act as
-// this machine's own config. In files and paths, `%%name%%` is a variable and `%%v.name%%` a
-// version; lines `@@if <condition>`, `@@else` and `@@end` keep or drop the lines between them.
+// this machine's own config, and a trailing `.tmpl` is dropped (`SKILL.md.tmpl` → `SKILL.md`, so
+// claude.ai does not take a template for a second skill). In files and paths, `%%name%%` is a
+// variable and `%%v.name%%` a version; lines `@@if <condition>`, `@@else` and `@@end` keep or drop the lines between them.
 // A condition is space-separated terms that must all hold; a term is flags joined by `|` (any
 // of them), each optionally negated with `!`. In JSON files, a comma before a closing bracket is
 // dropped, so conditional entries can all end with one.
@@ -260,7 +261,8 @@ function substitute(text: string, source: string): string {
 }
 
 function outputSegment(segment: string): string {
-  return segment.startsWith("dot-") ? `.${segment.slice(4)}` : segment;
+  const named = segment.endsWith(".tmpl") ? segment.slice(0, -5) : segment;
+  return named.startsWith("dot-") ? `.${named.slice(4)}` : named;
 }
 
 function* walk(folder: string): Generator<string> {

@@ -32,6 +32,8 @@ and hero as `SiteHeader.astro` and `Hero.astro` do: change them together.
 - **Paths:** a segment starting with `dot-` becomes a dotfile (`dot-gitignore`
   → `.gitignore`), so the templates never act as this machine's own config, Git
   ignore rules or Claude skills.
+- **`.tmpl`:** a trailing `.tmpl` is dropped (`SKILL.md.tmpl` → `SKILL.md`):
+  a skill may hold only one `SKILL.md`, or claude.ai refuses the plugin.
 - **Variables:** `%%name%%` in files and paths; `%%v.bun%%` is `versions.json`'s
   `bun`. An unknown one stops the render. In `.json`, `.jsonc` and `.ts` files
   a value is escaped for a double-quoted string; keep user text out of `.astro`
