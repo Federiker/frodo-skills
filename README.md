@@ -14,8 +14,11 @@ Skills for [Claude Code](https://code.claude.com), as a plugin marketplace.
 For writing (fiction and non-fiction):
 
 - **writing-plot**: plans or revises the plot of a novel, story, play,
-  screenplay, comics script or children's book, as three real options built
-  on researched facts, and chapter outlines.
+  screenplay, comics script or children's book. It starts with rounds of
+  questions about the story (what it is about, the protagonist's want and
+  need, the antagonist, stakes, structure, the ending, the genre's own
+  choices), then writes three real options built on researched facts, and
+  chapter outlines.
 - **writing-research**: research, bibliographies, fact checks and chapter
   plans for non-fiction. It can mark the books you own, from a `.catalogue`
   file (Catalogue's SQLite format): it asks for one each time, unless its
