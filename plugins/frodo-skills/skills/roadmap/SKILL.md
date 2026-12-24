@@ -47,11 +47,12 @@ For each bug and item: its documents under docs/ (the storage format if it
 stores anything, the import and export documents if it brings anything in
 or out), the READMEs of the packages or crates it fills, the code they use,
 and any earlier version or reference the item names. Broad surveys go to
-read-only Explore subagents in parallel, asking for file:line facts and a
-compact table, not file dumps. Note what each item needs that is hard to
-change later: stored data, public interfaces, a dependency that shapes the
-design or whose licence the project does not allow, network and privacy,
-what the user sees and where, keyboard shortcuts, accessibility.
+read-only Explore subagents on Sonnet (`model: "sonnet"`), in parallel,
+asking for file:line facts and a compact table, not file dumps. Note what
+each item needs that is hard to change later: stored data, public
+interfaces, a dependency that shapes the design or whose licence the project
+does not allow, network and privacy, what the user sees and where, keyboard
+shortcuts, accessibility.
 
 ## One round of questions
 

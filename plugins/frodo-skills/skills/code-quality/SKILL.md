@@ -24,9 +24,9 @@ The owner may leave this run unattended: nothing waits for an answer.
 
 ## Look
 
-Read-only Explore subagents in parallel, one area each, asking for
-file:line facts and a compact table, not file dumps. What to look for, most
-valuable first:
+Read-only Explore subagents on Sonnet (`model: "sonnet"`), in parallel, one
+area each, asking for file:line facts and a compact table, not file dumps.
+What to look for, most valuable first:
 
 - **The same thing written twice.** Two screens or modules drawing or doing
   the same piece (a list row with its actions, a confirmation, a progress

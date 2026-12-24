@@ -28,8 +28,9 @@ The owner may leave this run unattended: nothing waits for an answer.
 
 ## Look, then measure
 
-Read-only Explore subagents in parallel, one area each, asking for
-suspects with file:line and why they cost, in a compact table:
+Read-only Explore subagents on Sonnet (`model: "sonnet"`), in parallel, one
+area each, asking for suspects with file:line and why they cost, in a
+compact table:
 
 - **Redrawing and polling**: repaints or re-renders with no change behind
   them, animations or timers that never stop, polling where an event would

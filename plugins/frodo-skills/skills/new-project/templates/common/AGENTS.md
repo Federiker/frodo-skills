@@ -82,6 +82,13 @@ and why, in [docs/development.md](docs/development.md); each area in
   (`src/diagnostics/`, `%%name%%.log` in the local folder) records starts,
   closes, panics and frames the window could not show.
 @@end
+@@if tauri|egui|web
+- The interface looks compelling and modern, never like a toolkit's defaults
+  or a placeholder: its own palette, light and dark, with real contrast; a
+  clear hierarchy of type and space; rounded surfaces with quiet depth; empty
+  states that say what to do; motion only where it helps. A new screen is
+  looked at, in both themes, before it is done.
+@@end
 @@if python
 - No Docker. Scripts are TypeScript run by Bun (`scripts/`); Python only for
   what Bun and Rust cannot do yet (see Python below).

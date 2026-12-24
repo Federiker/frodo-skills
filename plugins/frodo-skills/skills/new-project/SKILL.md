@@ -41,6 +41,9 @@ This skill's folder (the one holding this file) has:
   anything external: AWS, sign-in, third-party APIs, model APIs.
 - Never push, create a remote repository or publish anything unless the owner
   asks for it in this session.
+- **Subagents on simple tasks run on Sonnet** (`model: "sonnet"`): reading or
+  searching widely, a focused slice, running and reading the checks. Design
+  and decisions stay with you, on the session's model.
 - Do not loosen a lint, a check or the coverage threshold (`coverage`, 80%
   unless the owner chose another) to make the scaffold pass; fix the code.
   Ask if a check cannot reasonably pass.
@@ -145,6 +148,16 @@ The render is a working baseline; now make it this project's:
   in **VERIFICATION-TODO.md**, grouped under a dated heading.
 - **AGENTS.md**: the project-specific conventions the questions settled
   (e.g. a UI library, the storage format, the main data model).
+- **A compelling, modern look** (Tauri, egui, web): the render's look is a
+  neutral baseline, not the app's. Give the app an identity of its own: a
+  palette, light and dark, from the owner's colours or a considered choice
+  with real contrast; an icon that is a real mark, not the template's; and a
+  first screen designed, not a sample: a clear hierarchy of type and space,
+  rounded surfaces with quiet depth, empty states that say what to do, motion
+  only where it helps. For Tauri and web, load the frontend-design skill when
+  it is there. Look at the result in both themes (egui: `mise run
+  screenshots`; Tauri and web: the browser) and keep at it until it looks
+  finished and of today, not like a toolkit's defaults.
 - For Tauri: check the window size and title in `tauri.conf.json` (and
   `tauri.macos.conf.json`); adjust the colours in `packages/app/app-icon.svg`,
   and the accent in `src/styles/theme.css` and the window's

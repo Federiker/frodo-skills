@@ -23,10 +23,10 @@ The owner may leave this run unattended: nothing waits for an answer.
 
 ## Hunt
 
-Read-only Explore subagents in parallel, one area each, asking for
-suspected bugs with file:line, the input or sequence that triggers each,
-and what goes wrong, in a compact table. Where bugs hide, most harmful
-first:
+Read-only Explore subagents on Sonnet (`model: "sonnet"`), in parallel, one
+area each, asking for suspected bugs with file:line, the input or sequence
+that triggers each, and what goes wrong, in a compact table. Where bugs
+hide, most harmful first:
 
 - **Data**: files and databases written, saves, backups, caches, imports and
   exports: what is written on a crash, an error, a full disk, a second

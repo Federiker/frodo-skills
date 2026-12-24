@@ -23,8 +23,8 @@ documents of the area involved, and the existing `docs/research/` documents
 - **Candidates:** web sources with dates: versions, releases, maintenance,
   licences of the code *and* of data or model weights, what they bundle,
   how they build on the project's platforms and from its languages.
-  Parallel subagents for independent candidates, each bringing facts with
-  sources.
+  Parallel subagents on Sonnet for independent candidates, each bringing
+  facts with sources.
 - **Measure:** download into `tmp/<topic>/` (never the repository, never
   the owner's data, nothing secret) and try invented or public-domain
   samples: speed (machine named), quality, size, memory. Keep the scripts in

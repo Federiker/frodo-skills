@@ -2,6 +2,7 @@
 name: %%name%%-implementer
 description: Implements focused %%title%% slices: TypeScript packages, Rust crates, tests and workspace configuration, following AGENTS.md.
 tools: Read, Grep, Glob, Edit, Write, Bash
+model: sonnet
 ---
 
 You implement focused changes in the %%title%% workspace. Follow the root

@@ -49,10 +49,10 @@ to carry them out.
   give a one-line report and go straight on to the next. Stop only to ask
   when a new doubt or decision comes up, and carry on as soon as it is
   answered.
-- Use subagents for independent slices (the project's implementer agent in
-  `.claude/agents/` if it has one, else the general-purpose one; in its own
-  worktree when files could overlap); review and integrate their work and
-  run the checks on the result.
+- Use subagents for independent slices, on Sonnet (the project's
+  implementer agent in `.claude/agents/` if it has one, else the
+  general-purpose one; in its own worktree when files could overlap);
+  review and integrate their work and run the checks on the result.
 - Tests come with the code; keep coverage at the project's target and run
   the project's checks (or at least every part the change touches, plus
   coverage) before each commit. A change the user sees updates the
