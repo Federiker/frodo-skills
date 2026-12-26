@@ -40,6 +40,11 @@ they read the project's own rules, roadmap, checks and agents):
 - **tech-research**: researches a library, format or service and writes
   the findings to `docs/research/` for you to decide.
 - **compact-docs**: shortens the documentation without losing facts.
+- **egui-verification**: gives an egui app on Windows tests that drive its
+  real window through UI Automation (typing, drags, dialogues, the clipboard,
+  other keyboards, screen readers, the cost at rest), with a recorded tour of
+  the app, and fixes what they find. It brings its own helpers. The tests take
+  the screen, the keyboard and the mouse while they run.
 
 ## Install
 
@@ -68,4 +73,5 @@ plugins/frodo-skills/
   skills/writing-plot/, writing-research/   the writing skills
   skills/roadmap/, design-round/, bugs/, code-quality/,
          performance/, tech-research/, compact-docs/   the project skills
+  skills/egui-verification/            another: SKILL.md, LESSONS.md, templates
 ```
